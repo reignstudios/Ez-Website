@@ -1,0 +1,27 @@
+struct Foo
+{
+	var me.id Int
+	var me.val Num
+	def len = 123
+}
+
+func main()
+{
+	# Use C libs to allocate memory..
+	var foo_size = C.sizeof(Foo) # Get size with `sizeof`.
+	var foos_mem = C.Lib.malloc(foo_size * Foo.len).as(Foo*)
+	
+	for i = Int.count(0, Foo.len)
+	{
+		# Unsafe raw pointer to `Foo` item.
+		var f* = foos_mem[i]
+		
+		# Use raw pointers like normal structs.
+		f.id = i
+		f.val = i * 123.4
+		...
+	}
+	
+	# Use C libs to free memory..
+	C.Lib.free(foos_mem)
+}

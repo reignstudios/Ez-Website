@@ -1,0 +1,22 @@
+# Objects can be placed in regions..
+
+object Weapon in Gameplay
+{
+	var me.health Num
+	var me.strength Num
+}
+
+# Entities can be placed in regions..
+
+entity Player in Gameplay
+{
+	var me.name Text
+	var me.weapon Weapon?
+	var me.target Player!
+}
+
+entity Monster in Gameplay.BossFight
+{
+	var me.weapon Weapon?
+	var me.target Player!
+}

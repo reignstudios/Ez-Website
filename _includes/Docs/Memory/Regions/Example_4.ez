@@ -1,0 +1,14 @@
+# Structs can be placed in regions..
+# NOTE: Still zero-overhead but can safely use pointers!
+
+struct Item* in Gameplay
+{
+	var value Int
+	var position Vec3
+}
+
+struct Goal* in Gameplay.Intro
+{
+	var item Item # Safe raw pointer!
+	var position Vec3
+}

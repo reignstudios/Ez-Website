@@ -1,0 +1,132 @@
+figure {
+	display: block;
+	
+	margin: 10px 0;
+	padding: 0;
+	border: 1px solid $color-cmd-border;
+	//border-radius: 5px;
+	//overflow: hidden;
+	
+	&.highlight {
+		//overflow: auto;
+		//font-size: 16px;
+		border-radius: 10px;
+		overflow: hidden;
+	}
+	
+	&.terminal {
+		padding: 20px;
+		background: $color-cmd-bg;
+		border-radius: 5px;
+		//overflow: hidden;
+		border-color: rgba($color-vs-keys, 0.5);
+		border-style: dashed;
+		
+		h4 { margin: 0 0 10px 0; }
+		hr { margin: 0 0 20px 0; }
+		p { margin: 10px 0; color: #aaa; }
+		pre {
+			margin: 0;
+			padding: 0;
+			
+			&.read { color: #888; margin-bottom: 5px; }
+			&.line { color: $color-vs-idnt; margin-bottom: 5px; }
+			&.cold { opacity: 0.5; }
+			&.cold,
+			&.cmnd {
+				color: $color-vs-call;
+				margin-bottom: 5px;
+				&:last-child { margin-bottom: 0; }
+				&::before {
+					content: "> ";
+					color: $color-vs-acts;
+					//font-weight: bold;
+				}
+			}
+			
+			&.path { color: #fff; }
+			&.draw { color: #444; }
+			&.note { color: $color-vs-cmnt; }
+			
+			.carrot {
+				// Carrot blink animation.
+				@keyframes carrot_blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+				color: $color-vs-acts;
+				//transition: opacity 0.5s linear;
+				animation: carrot_blink 1s ease infinite;
+			}
+		}
+		
+		.cmd {
+			padding: 10px;
+			margin: 10px 0;
+			margin-top: 0;
+			//border: 1px dashed rgba($color-vs-vals, 0.25);
+			//border-radius: 5px;
+			//border-radius: 0 0 5px 5px;
+			
+			background: #000;
+			background: transparent linear-gradient(0deg, #000 20%, $color-cmd-bg);
+			
+			border: 1px solid transparent;
+			border-top: none;
+			border-image: linear-gradient(0deg, rgba($color-vs-acts, 0.5) 40%, $color-cmd-bg) 1;
+			box-shadow: 2px 6px 10px rgba(#000, 0.5);
+		}
+		
+		.heap {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			
+			text-shadow: 0px 1px 4px #000;
+			
+			padding: 20px 0;
+			margin: 10px 0;
+			margin-top: 0;
+			
+			background: #000;
+			background: transparent linear-gradient(90deg, $color-cmd-bg, $color-vs-bg 20%, $color-vs-bg 80%, $color-cmd-bg);
+			
+			border: 1px solid transparent;
+			border-left: none;
+			border-right: none;
+			border-image: linear-gradient(90deg, $color-cmd-bg, rgba($color-vs-cmnt, 0.5) 20%, rgba($color-vs-cmnt, 0.5) 80%, $color-cmd-bg) 1;
+		}
+	}
+	
+	pre {
+		margin: 0;
+		padding: 20px;
+		tab-size: 4;
+		//line-height: 1.25;
+		//white-space: pre-line;
+		
+		//code {
+		//	font-size: 16px;
+		//	font-family: monospace;
+		//}
+	}
+	
+	//&.center {
+	//	display: flex;
+	//	flex-direction: column;
+	//	align-items: center;
+	//	justify-content: center;
+	//	> h4,
+	//	> hr,
+	//	> p { width: 100%; }
+	//	> div { flex: 0; }
+	//}
+}
+
+.vs-dark,
+.vs-light { display:flex; flex-grow: 1; }
+.vs-dark > figure,
+.vs-light > figure { flex: 1; }
+.vs-dark > figure { color: $color-vs-idnt; background: $color-vs-bg; }
+.vs-light > figure { color: #000; background: #fff; }
+
+// Code indent lines:
+.shiki .tab { border-left: 1px dotted #333; }
+.vs-light .shiki .tab { border-color: #ccc; }

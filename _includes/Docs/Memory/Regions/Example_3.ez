@@ -1,0 +1,18 @@
+object Weapon in Gameplay { ... }
+
+entity Player in Gameplay {
+	...
+	# These work because they are from the same region.
+	var me.weapon Weapon?
+	var me.target Player!
+	
+	# This fails because Monster is in a lower region than ours.
+	var me.monster Monster! # ERROR: Incompatable object regions.
+}
+
+entity Monster in Gameplay.BossFight
+{
+	# These work because `BossFight` is below the `Gameplay` region.
+	var me.weapon Weapon?
+	var me.target Player!
+}

@@ -1,0 +1,117 @@
+module World
+{
+	var bounds AABB3
+	var gravity Vec3
+	
+	func getDeltaTime() Num {
+		...
+	}
+}
+
+aspect Place3D
+{
+	var me.position Vec3
+	var me.rotation Quat
+}
+
+aspect Motion3D
+{
+	var me.velocity Vec3
+	var me.rotation Vec3
+}
+
+entity Spaceship
+{
+	var me.name Text
+	var me.fuel Num
+	var me.score Int
+	var me.place Place3D
+	var me.motion Motion3D
+	
+	def moveSpeed Num = 10
+	def turnSpeed Num = 20
+	
+	init(name Text)
+	{
+		me.name = name # Set ship name.
+		me.fuel = 100 # Start with full tank.
+		me.place.position = Vec3.random(World.bounds)
+		me.motion.velocity = Vec3.random(moveSpeed)
+	}
+	
+	func me.update(delta Seconds)
+	{
+		me.fuel -= 0.1 * delta
+		me.fuel = Math.max(0, me.fuel)
+	}
+	
+	func me.control(delta Seconds, gamepad Gamepad)
+	{
+		# Fire a missile with A button.
+		if gamepad.isButtonPressed(A) { Missile(me) }
+		
+		# Move and turn with joysticks.
+		me.motion.velocity += gamepad.leftStick * (moveSpeed * delta)
+		me.motion.rotation += gamepad.rightStick * (turnSpeed * delta)
+	}
+}
+
+entity Missile
+{
+	var me.ship Spaceship!
+	var me.place Place3D
+	var me.motion Motion3D
+	
+	def thrust Num = 100
+	
+	init(ship Spaceship)
+	{
+		me.ship = ship # Owning ship reference.
+		me.place.position = ship.place.position
+		me.motion.velocity = ship.place.forward * thrust
+	}
+	
+	func me.onCollision()
+	{
+		# Increase ship score and destroy.
+		# TODO: Add explotion effect!
+		me.ship.score += 10
+		free me
+	}
+}
+
+func main()
+{
+	# Create some entities.
+	var ship1 = Spaceship("X-Wing", ...)
+	var ship2 = Spaceship("TieFighter", ...)
+	
+	var player = ship1 # Reference to entity.
+	var gamepad = Input.getGamepad(0) else {
+		fatal "Gamepad required!"
+	}
+	
+	var isPlaying = true
+	for isPlaying {
+		# Use modules as "systems".
+		var dt = World.getDeltaTime()
+		
+		# Call specific `entity` functions.
+		player.control(dt, gamepad)
+		
+		# Iterate over specific `entity` types.
+		all s Spaceship { s.update(dt) }
+		
+		# Iterate over `aspects` by combination.
+		all p Place3D, m Motion3D {
+			m.velocity += World.gravity
+			p.position += m.velocity * dt
+			p.rotation += m.rotation * dt
+		}
+		
+		# End game when all ships die.
+		if Spaceship.count <= 0 {
+			isPlaying = false
+		}
+	}
+}

@@ -1,0 +1,61 @@
+# Minimal HAL device interface.
+func gpio_init()                      @extern("HAL_GPIO_Init")
+func gpio_read(pin UInt8) Bool        @extern("HAL_GPIO_ReadPin")
+func gpio_write(pin UInt8, high Bool) @extern("HAL_GPIO_WritePin")
+func adc_read(channel UInt8) UInt16   @extern("HAL_ADC_GetValue")
+func uart_puts(s const Char*)         @extern("HAL_UART_Transmit")
+func delay_ms(ms UInt32)              @extern("HAL_Delay")
+
+def LED_PIN   = 5
+def FAN_PIN   = 12
+def TEMP_CH   = 0
+def TEMP_HIGH = 320 # 32 °C in 0.1 °C units.
+def TEMP_LOW  = 280
+
+# ---
+
+var state enum { IDLE, ALARM, COOLING }
+
+func read_temperature() Int16
+{
+	# Convert raw ADC to 0.1 °C (placeholder calibration).
+	return adc_read(TEMP_CH) * Int16(10 / 4)
+}
+
+func update_actuators(temp Int16)
+{
+	match state {
+		IDLE:
+			if temp >= TEMP_HIGH {
+				state = COOLING
+				gpio_write(FAN_PIN, true)
+				gpio_write(LED_PIN, true)
+				uart_puts("Cooling ON\r\n")
+			}
+		
+		COOLING:
+			if temp <= TEMP_LOW {
+				state = IDLE
+				gpio_write(FAN_PIN, false)
+				gpio_write(LED_PIN, false)
+				uart_puts("Cooling OFF\r\n")
+			}
+	}
+}
+
+func main()
+{
+	gpio_init() # Init system.
+	gpio_write(LED_PIN, false)
+	gpio_write(FAN_PIN, false)
+	uart_puts("IoT node ready\r\n")
+	
+	for { # Run forever.
+		var temp = read_temperature()
+		update_actuators(temp)
+		
+		# Non-blocking work goes here.
+		
+		delay_ms(500)
+	}
+}

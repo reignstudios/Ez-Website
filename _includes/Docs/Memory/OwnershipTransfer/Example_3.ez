@@ -1,0 +1,22 @@
+func main()
+{
+	var temp = Thing() # This variable can NOT escape the scope.
+	out owned = Thing() # This variable MUST escape the scope.
+	
+	if some_condition
+	{
+		Thing.global = temp  # ERROR: Can NOT transfer ownership of temporary vars!
+		Thing.global = owned # Works: Ownership is transferred to another 'owned' var.
+		
+		IO.print(owned.name) # NOTE: We can still use the 'owned' reference afterwards!
+	}
+	else
+	{
+		# Each branch needs to explicity deal with transfering 'owned' variables.
+		free owned # Satifies the compiler. Object is freed instead of transfered.
+		
+		# NOTE: Can no longer use the 'owned' reference after explicit `free` command.
+	}
+	
+	# NOTE: Temporary heap instances are cleaned up here at the end of function.
+}

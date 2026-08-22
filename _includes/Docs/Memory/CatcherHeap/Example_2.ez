@@ -1,0 +1,18 @@
+object Weapon
+{
+	var me.name Text
+	var me.thing Thing
+	...
+}
+
+var weapons List<Weapon> # List of owned weapons.
+
+func example(i Int)
+{
+	var w = weapons[i] # Make reference to list object.
+	free {
+		weapons.clear() # Drops what `w` references.
+		IO.print(w.name) # Can still use `w` here!
+	}
+	# NOTE: Attempts to use `w` AFTER the free scope are errors.
+}

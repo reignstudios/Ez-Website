@@ -1,0 +1,13 @@
+# Ignore Jekyll folders.
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+
+# Ignore Bundler folders.
+#.bundle/
+#vendor/
+
+# Ignore OS-generated files.
+#.DS_Store
+#Thumbs.db

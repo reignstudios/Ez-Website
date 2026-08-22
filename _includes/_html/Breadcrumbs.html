@@ -1,0 +1,15 @@
+{% assign crumbs = page.url | remove:'/index.html' | split: '/' %}
+{% assign crumbs_version = page.url | split: '/' | first %}
+
+{% for crumb in crumbs offset: 1 %}
+	{% capture crumb_url %}
+		{{ crumbs_version }}
+		{% assign crumb_limit = forloop.index | plus: 1 %}
+		{% for c in crumbs limit: crumb_limit %}
+			{{ c | append: '/' }}
+		{% endfor %}
+	{% endcapture %}
+
+	{% assign breadcrumb_exists = site.html_pages | where: "path", crumb_url | append: 'index.md' %}
+	<b>/</b>  <a href="{{ crumb_url | append: 'index.html' }}">{{ crumb | remove:'.html' }}</a>
+{% endfor %}   

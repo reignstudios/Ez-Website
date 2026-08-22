@@ -1,0 +1,83 @@
+struct Info
+{
+	var me.id = GUID.next
+	var me.date = Date.now
+}
+
+object Laptop
+{
+	var me.info Info
+	var me.size Byte
+	var me.color Color
+	
+	enum Color
+	{
+		Gray
+		Black
+		Silver
+	}
+	
+	init(size Byte, color Color)
+	{
+		me.size = size
+		me.color = color
+	}
+}
+
+object Customer
+{
+	var me.name Text
+	var me.info Info
+	var me.laptop Laptop? # Optional
+	var me.referal Customer! # Unowned
+	var allCustomers List<Customer!> # Global
+	
+	init(name Text, date Date)
+	{
+		# Set customer info.
+		me.name = name
+		me.info.date = date
+		
+		# Add to global list.
+		allCustomers.add(me)
+	}
+	
+	func me.greet()
+	{
+		# Standard greeting.
+		var age = (Date.now - me.info.date).years
+		IO.print("Hello, my name is `me.name`.")
+		IO.print("I've been a customer for `age` years.")
+		
+		# Optional information.
+		if me.laptop: IO.print("I have a `me.laptop.color` laptop.")
+		if me.referal: IO.print("I was referred by `me.referal.name`.")
+	}
+	
+	func greetAll()
+	{
+		# Greet each person in the list.
+		for p = allCustomers.cleanItems() {
+			# NOTE: The `cleanItems` iterator will remove all "stale" references
+			# to freed objects during iteration. This is an easy way to keep lists (of
+			# unowned references) "clean" and ensures the iteration reference is non-null.
+			p.greet() # Don't need to check before use!
+		}
+	}
+}
+
+func main()
+{
+	# Create some loyal customers.
+	var bob = Customer("Bob", Date.parse("5/8/1995"))
+	var joe = Customer("Joe", Date.parse("7/23/2012"))
+	var sue = Customer("Sue", Date.parse("10/16/2015"))
+	
+	# Setup some objects and references.
+	bob.laptop = Laptop(13, Black)
+	sue.laptop = Laptop(15, Silver)
+	sue.referal = joe
+	
+	# Make everyone say hello!
+	Customer.greetAll()
+}

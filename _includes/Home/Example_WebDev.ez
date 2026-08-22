@@ -1,0 +1,63 @@
+# Example of a HTTP Server.
+using Ez.Net
+using Ez.Tasks
+
+object HandleRequest Task
+{
+	var me.date Date
+	var me.address Text
+	var me.response HttpResponse
+	
+	proc me.execute()
+	{
+		# Example of a page lookup.
+		match me.address
+		{
+			"/": me.respond("Root Page\n")
+			"/home": me.respond("Home Page\n")
+			"/test": me.respond("Test Page\n")
+			"/time": me.respond("`me.date.to(Text)`\n")
+		}
+		else
+		{
+			me.respond("404 Not Found\n", 404)
+		}
+	}
+	
+	func me.respond(body Text, status Int = 200)
+	{
+		# Set response length and status.
+		var buffer Byte[] = UTF8.getBytes(body)
+		me.response.contentType = "text/plain; charset=utf-8"
+		me.response.contentLength = buffer.length
+		me.response.statusCode = status
+		
+		# Write buffer to output and close.
+		me.response.output.write(buffer, 0, buffer.length)
+		me.response.output.close()
+	}
+}
+
+func main()
+{
+	# Create a listener on localhost.
+	var address = "http://localhost:8080/"
+	var listener = HttpListener(address)
+	
+	# Let developer know where to make requests.
+	IO.print("Listening on `address`")
+	
+	# Run tasks forever.
+	for Tasks.runForever()
+	{
+		# Await and handle HTTP request.
+		for c = listener.awaitContext()
+		{
+			HandleRequest(
+				Date.now,
+				c.request.url.absolutePath,
+				c.response
+			)
+		}
+	}
+}
