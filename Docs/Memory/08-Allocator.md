@@ -75,4 +75,5 @@ layout: Document_Memory
 ▲
 │◄─►
 ▼
+⇐⇒
 -->

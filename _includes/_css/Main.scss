@@ -55,6 +55,8 @@ main {
 	
 	.Page-Prev { margin-top: 10px; font-size: 120%; align-content: left; }
 	.Page-Next { margin-top: 10px; font-size: 120%; align-content: right; text-align: right; }
-	.Page-Prev:has(*)::before { color: $color-vs-acts; content: "⇐ "; }
-	.Page-Next:has(*)::after  { color: $color-vs-acts; content: " ⇒"; }
+	.Page-Prev:has(*)::before { color: $color-vs-acts; content: "◄ "; }
+	.Page-Prev:has(*)::after  { color: $color-vs-acts; content: " ●○"; }
+	.Page-Next:has(*)::before { color: $color-vs-acts; content: "○● "; }
+	.Page-Next:has(*)::after  { color: $color-vs-acts; content: " ►"; }
 }
