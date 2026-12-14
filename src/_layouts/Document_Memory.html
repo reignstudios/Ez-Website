@@ -1,0 +1,10 @@
+{% include _html/Default_Head.html %}
+<section class="bg-text">
+	<div class="Content">
+		<h1><b>Memory Management</b>: {{ page.title }} <b>{</b></h1>
+		{{ content }}
+		<h1><b>}</b> <code class="Todo foot"><b>if</b> p = page.next? <b>and</b> p.next.content != nil <b>or</b> ..</code></h1>
+		{% include _html/Pager.html %}
+	</div>
+</section>
+{% include _html/Default_Foot.html %}

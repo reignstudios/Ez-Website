@@ -1,0 +1,115 @@
+main {
+	> section {
+		&.bg-blue { background: radial-gradient(ellipse 1800px 600px at 40% 0%, $main-bg-blue 0%, #000 80%); }
+		&.bg-keys { background: radial-gradient(ellipse 1800px 600px at 40% 0%, $main-bg-keys 0%, #000 80%); }
+		&.bg-type { background: radial-gradient(ellipse 1800px 600px at 40% 0%, $main-bg-type 0%, #000 80%); }
+		&.bg-vals { background: radial-gradient(ellipse 1800px 600px at 40% 0%, $main-bg-vals 0%, #000 80%); }
+		&.bg-text { background: radial-gradient(ellipse 1800px 600px at 40% 0%, $main-bg-text 0%, #000 80%); }
+		&.bg-call { background: radial-gradient(ellipse 1800px 600px at 40% 0%, $main-bg-call 0%, #000 80%); }
+		&.bg-acts { background: radial-gradient(ellipse 1800px 600px at 40% 0%, $main-bg-acts 0%, #000 80%); }
+		&.bg-cmnt { background: radial-gradient(ellipse 1800px 600px at 40% 0%, $main-bg-cmnt 0%, #000 80%); }
+		&.bg-idnt { background: radial-gradient(ellipse 1800px 600px at 40% 0%, $main-bg-idnt 0%, #000 80%); }
+		&.bg-regx { background: radial-gradient(ellipse 1800px 600px at 40% 0%, $main-bg-regx 0%, #000 80%); }
+		
+		> .Content {
+			color: #fff;
+		}
+		&:first-of-type { padding: 80px 0 60px 0; }
+		&:first-of-type > .Content {
+			flex-grow: 1;
+			flex-basis: 100%;
+		}
+	}
+	
+	h1 { color: $color-ez-blue; border-bottom: 1px dotted rgba($color-ez-blue, 0.8); margin: 40px 0 10px 0; padding-bottom: 10px; font-weight: normal; }
+	h2 { color: $color-vs-keys; border-bottom: 1px dotted rgba($color-vs-keys, 0.5); margin: 40px 0 10px 0; padding-bottom: 10px; font-weight: normal; }
+	h3 { color: $color-vs-type; border-bottom: 1px dotted rgba($color-vs-type, 0.5); margin: 40px 0 10px 0; padding-bottom: 10px; font-weight: normal; }
+	h4 { color: $color-vs-vals; border-bottom: 1px dotted rgba($color-vs-vals, 0.5); margin: 40px 0 10px 0; padding-bottom: 10px; font-weight: normal; }
+	h5 { color: $color-vs-call; border-bottom: 1px dotted rgba($color-vs-call, 0.5); margin: 40px 0 10px 0; padding-bottom: 10px; font-weight: normal; }
+	h6 { color: $color-vs-acts; border-bottom: 1px dotted rgba($color-vs-acts, 0.5); margin: 40px 0 10px 0; padding-bottom: 10px; font-weight: normal; }
+	
+	h1:last-of-type:not(:nth-child(1)) { // For the `}` at end of Documentation Pages.
+		padding-top: 10px;
+		margin-bottom: 40px;
+		border-bottom: none;
+		border-top: 1px dotted rgba($color-ez-blue, 0.5);
+	}
+	
+	a { color: $color-vs-vals; }
+	li, p { line-height: 1.5; }
+	li > p { margin: 0 0 10px 0; }
+	
+	span {
+		&.hint {
+			cursor: help;
+			border-bottom: 1px dashed #000;
+		}
+	}
+	
+	hr {
+		margin: 20px 0;
+		border-style: dashed;
+		border-color: rgba(255,255,255,0.1);
+	}
+	
+	.Warn,
+	.Note,
+	.Todo,
+	.Comment {
+		color: rgba($color-vs-cmnt, 0.75);
+		font-style: italic;
+		&.foot {
+			//color: #444;
+			font-size: 90%;
+			letter-spacing: -1px;
+			
+			background-image: linear-gradient(90deg, #222 50%, rgba(#000,0));
+			background-clip: text;
+			color: transparent;
+		}
+	}
+	.Warn.foot::before,
+	.Note.foot::before,
+	.Todo.foot::before,
+	.Comment.foot::before {
+		color: rgba(#fff, 0.01);
+	}
+	.Warn::before { content: "# WARNING: "; font-weight: bold; color: $color-vs-cmnt; }
+	.Note::before { content: "# NOTE: "; font-weight: bold; color: $color-vs-cmnt; }
+	.Todo::before { content: "# TODO: "; font-weight: bold; color: $color-vs-cmnt; }
+	.Comment::before { content: "# "; font-weight: bold; color: $color-vs-cmnt; }
+	
+	.Colums { display: flex; flex-grow: 1; }
+	.Colums > div { flex: 1; margin-right: 20px; }
+	.Colums > div:last-child { margin-right: 0; }
+	
+	.Colums > div {
+		&.color-vs-acts {
+			h1 { color: $color-vs-acts; border-color: rgba($color-vs-acts, 0.5); }
+			h2 { color: $color-vs-acts; border-color: rgba($color-vs-acts, 0.5); }
+			h3 { color: $color-vs-acts; border-color: rgba($color-vs-acts, 0.5); }
+			h4 { color: $color-vs-acts; border-color: rgba($color-vs-acts, 0.5); }
+			h5 { color: $color-vs-acts; border-color: rgba($color-vs-acts, 0.5); }
+			h6 { color: $color-vs-acts; border-color: rgba($color-vs-acts, 0.5); }
+		}
+		&.color-vs-regx {
+			h1 { color: $color-vs-regx; border-color: rgba($color-vs-regx, 0.5); }
+			h2 { color: $color-vs-regx; border-color: rgba($color-vs-regx, 0.5); }
+			h3 { color: $color-vs-regx; border-color: rgba($color-vs-regx, 0.5); }
+			h4 { color: $color-vs-regx; border-color: rgba($color-vs-regx, 0.5); }
+			h5 { color: $color-vs-regx; border-color: rgba($color-vs-regx, 0.5); }
+			h6 { color: $color-vs-regx; border-color: rgba($color-vs-regx, 0.5); }
+		}
+	}
+	
+	//.Breadcrumbs {
+	//	margin: 20px 0;
+	//}
+	
+	.Page-Prev { > a { color: rgba($color-vs-call, 0.75); } margin-top: 10px; font-size: 150%; align-content: left; }
+	.Page-Next { > a { color: rgba($color-vs-call, 1.0); } margin-top: 10px; font-size: 150%; align-content: right; text-align: right; }
+	.Page-Prev:has(*)::before { color: rgba($color-vs-acts, 0.75); content: "◄ "; }
+	//.Page-Prev:has(*)::after  { color: rgba($color-vs-keys, 0.75); content: " ○"; }
+	//.Page-Next:has(*)::before { color: $color-vs-keys; content: "●○ "; }
+	.Page-Next:has(*)::after  { color: $color-vs-acts; content: " ►"; }
+}
