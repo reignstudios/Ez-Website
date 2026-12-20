@@ -5,6 +5,10 @@ Ez Language Website
 
 **Foreign syntax file:** `src/assets/syntaxes/ez.tmLanguage.json` is the Ez VS Code extension's TextMate grammar. Edit it in the extension and replace this snapshot wholesale until GitHub builds fetch it directly. Shiki loads it in the browser using the Dark+ theme; preview with Jekyll and an internet connection for the esm.sh module.
 
+## GitHub Pages
+
+Select **Settings → Pages → Build and deployment → Source → GitHub Actions**. The **Deploy Ez website** workflow runs on pushes to `main` or manually from Actions. It uses the locked Jekyll version, reads `source: src` from `_config.yml`, and publishes `_site` at the configured Pages base path. The built-in branch publisher overrides the source directory.
+
 To build/run locally:
 ---
 1. Install Ruby and Gem.
