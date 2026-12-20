@@ -61,11 +61,16 @@ code {font:1em/1.6 Consolas,monospace;color:$color-vs-idnt}
 :not(pre)>code {display:inline-block;max-width:100%;background:$color-vs-bg;padding:.06em .32em;border-radius:4px;line-height:1.35;overflow-wrap:anywhere}
 a>code {border-bottom:1px dotted currentColor}
 a:hover>code {border-bottom-style:solid}
-.lifetime {color:$color-vs-regx}
+.keywords {
+	table {display:table;width:100%}
+	th:first-child {width:7rem}
+	.key {color:$color-vs-keys}
+	.action {color:$color-vs-acts}
+	.lifetime {color:$color-vs-regx}
+}
 pre {background:$color-vs-bg;padding:22px;overflow:auto;border:1px solid $color-cmd-border;border-radius:6px;tab-size:4}
 pre code {color:$color-vs-idnt}
 .hero pre {margin:0;box-shadow:0 16px 36px #0005}
-.key {color:$color-vs-keys}.text {color:$color-vs-text}.comment {color:$color-vs-cmnt}.action {color:$color-vs-acts}.value {color:$color-vs-vals}
 @media(max-width:800px){
 	.split,.cards,.reader {display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 	.reader nav {position:static;display:flex;flex-wrap:wrap;font-size:.85rem;max-height:none}

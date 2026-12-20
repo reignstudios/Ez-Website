@@ -6,37 +6,61 @@ description: Look up Ez declarations, ownership, control flow and error handling
 
 ## Bindings and ownership
 
-[`var`]({{ '/Docs/Ownership.html#owning-with-var' | relative_url }}) owns a value until scope exit. [`ref`]({{ '/Docs/Ownership.html#borrowing' | relative_url }}) borrows it. Use `Type!` for a [weak link]({{ '/Docs/Ownership.html#weak-references' | relative_url }}) that can become `nil`.
-
-For a [handoff]({{ '/Docs/Ownership.html#moving-ownership' | relative_url }}), declare the outgoing value with `out`, move it with `take`, and receive it through an `in` parameter.
-
-[`copy`]({{ '/Docs/Ownership.html#copies' | relative_url }}) creates an independent duplicate. `free` releases a value explicitly, while a [free scope]({{ '/Docs/Ownership.html#free-scopes' | relative_url }}) batches cleanup.
+| Keyword | Description |
+|---|---|
+| [`var`{:.key}]({{ '/Docs/Ownership.html#owning-with-var' | relative_url }}) | Own a value until the end of the scope. |
+| [`ref`{:.key}]({{ '/Docs/Ownership.html#borrowing' | relative_url }}) | Borrow a value without taking ownership. |
+| [`out`{:.key}]({{ '/Docs/Ownership.html#moving-ownership' | relative_url }}) | Own a value that must be transferred or explicitly freed. |
+| [`in`{:.key}]({{ '/Docs/Ownership.html#moving-ownership' | relative_url }}) | Receive ownership through a parameter. |
+| [`take`{:.lifetime}]({{ '/Docs/Ownership.html#moving-ownership' | relative_url }}) | Move a value out of its current binding. |
+| [`copy`{:.lifetime}]({{ '/Docs/Ownership.html#copies' | relative_url }}) | Duplicate a value and the objects it owns. |
+| [`free`{:.lifetime}]({{ '/Docs/Ownership.html#free-scopes' | relative_url }}) | Release a value explicitly or group cleanup at the end of a block. |
 
 ## Data types
 
-| Declaration | Use it for |
+| Keyword | Description |
 |---|---|
-| [`enum`]({{ '/Docs/Types.html#enums' | relative_url }}) | Named constants |
-| [`struct`]({{ '/Docs/Types.html#structs' | relative_url }}) | Inline values such as positions and colors |
-| [`object`]({{ '/Docs/Types.html#objects' | relative_url }}) | Heap values with identity and a single owner |
-| `piece` | An owned part stored inline |
-| `tuple` | A temporary bundle of values on the stack |
-| `union` | Alternative layouts sharing storage; details pending in the compiler docs |
+| [`enum`{:.key}]({{ '/Docs/Types.html#enums' | relative_url }}) | Define a set of named constants. |
+| [`struct`{:.key}]({{ '/Docs/Types.html#structs' | relative_url }}) | Store fields inline as a value, such as a position or color. |
+| [`object`{:.key}]({{ '/Docs/Types.html#objects' | relative_url }}) | Define a heap type with identity and a single owner. |
+| [`piece`{:.key}]({{ '/Docs/Types.html' | relative_url }}) | Embed an owned part inline in a larger structure. |
+| [`tuple`{:.key}]({{ '/Docs/Types.html' | relative_url }}) | Bundle temporary values on the stack. |
+| `union`{:.key} | Share storage between alternative layouts. Details pending in the compiler docs. |
 
-In the [ECS]({{ '/Docs/ECS.html' | relative_url }}), an `aspect` defines a component. An `entity` combines components. Use `all` to visit matching sets of aspects.
+## Entities and aspects
+
+| Keyword | Description |
+|---|---|
+| [`aspect`{:.key}]({{ '/Docs/ECS.html#declaring-aspects-and-entities' | relative_url }}) | Define a component such as position or health. |
+| [`entity`{:.key}]({{ '/Docs/ECS.html#declaring-aspects-and-entities' | relative_url }}) | Combine aspects and ordinary fields into an entity type. |
+| [`all`{:.action}]({{ '/Docs/ECS.html#systems-with-all' | relative_url }}) | Visit each matching set of aspects or each entity of one type. |
 
 ## Functions and iteration
 
-[`func`]({{ '/Docs/Basics.html#functions' | relative_url }}) defines a function. `return` sends a result back to the caller. In `IO.print(msg)`, `IO` names the module and `print()` is the call.
+| Keyword | Description |
+|---|---|
+| [`func`{:.key}]({{ '/Docs/Basics.html#functions' | relative_url }}) | Define a function. |
+| [`init`{:.key}]({{ '/Docs/Types.html#objects' | relative_url }}) | Initialize a value or mark the program entry point. |
+| [`fini`{:.key}]({{ '/Docs/Types.html#finalizers' | relative_url }}) | Run cleanup just before a value is destroyed. |
+| [`return`{:.action}]({{ '/Docs/Basics.html#functions' | relative_url }}) | Exit a function and optionally send a result to the caller. |
+| [`iter`{:.key}]({{ '/Docs/Basics.html#iterators' | relative_url }}) | Define an iterator. |
+| [`yield`{:.action}]({{ '/Docs/Basics.html#iterators' | relative_url }}) | Supply the next value to the consuming loop. |
+| [`for`{:.action}]({{ '/Docs/Basics.html#loops' | relative_url }}) | Repeat while a condition holds or consume an iterator. |
 
-`init` initializes a value or marks the program entry point. [`fini`]({{ '/Docs/Types.html#finalizers' | relative_url }}) runs when a value is destroyed.
+## Decisions
 
-[`for`]({{ '/Docs/Basics.html#loops' | relative_url }}) repeats while a condition holds or consumes an iterator. Define an [iterator]({{ '/Docs/Basics.html#iterators' | relative_url }}) with `iter` and produce each value with `yield`.
+| Keyword | Description |
+|---|---|
+| [`if`{:.action}]({{ '/Docs/Basics.html#conditions' | relative_url }}) | Run a branch when its condition is true. |
+| [`else`{:.action}]({{ '/Docs/Basics.html#conditions' | relative_url }}) | Run the alternative branch when the condition is false. |
+| [`and`{:.action}]({{ '/Docs/Basics.html#conditions' | relative_url }}) | Require both conditions to be true. |
+| [`or`{:.action}]({{ '/Docs/Basics.html#conditions' | relative_url }}) | Require at least one condition to be true. |
+| [`match`{:.action}]({{ '/Docs/Basics.html#match' | relative_url }}) | Choose a branch by comparing a value with constants. |
 
-## Decisions and errors
+## Error handling
 
-Combine [conditions]({{ '/Docs/Basics.html#conditions' | relative_url }}) with `and` and `or`. Use `if` and `else` for two paths, or [`match`]({{ '/Docs/Basics.html#match' | relative_url }}) to select among constants.
-
-- [`fail`]({{ '/Docs/Errors.html#fail-and-' | relative_url }}) requires the caller to handle the failure immediately.
-- [`fault`]({{ '/Docs/Errors.html#fault-error-types-and-' | relative_url }}) carries details and can propagate to the caller.
-- [`fatal`]({{ '/Docs/Errors.html#fatal' | relative_url }}) stops the program.
+| Keyword | Description |
+|---|---|
+| [`fail`{:.action}]({{ '/Docs/Errors.html#fail-and-' | relative_url }}) | Signal an expected failure that the caller must handle immediately. |
+| [`fault`{:.action}]({{ '/Docs/Errors.html#fault-error-types-and-' | relative_url }}) | Report error details that can propagate to the caller. |
+| [`fatal`{:.action}]({{ '/Docs/Errors.html#fatal' | relative_url }}) | Stop the program when execution cannot safely continue. |

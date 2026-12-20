@@ -7,7 +7,6 @@
 	<meta name="description" content="{{ page.description | escape }}">
 	<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 	<link rel="icon" href="{{ '/assets/EzLogo_MonoDot_Blue.svg' | relative_url }}">
-	<script defer src="{{ '/assets/inline.js' | relative_url }}"></script>
 	<script type="module" src="{{ '/assets/ez.js' | relative_url }}"></script>
 </head>
 <body>
@@ -32,7 +31,7 @@
 	{% if next_doc %}<p class="next"><a href="{{ next_doc.url | relative_url }}">Next: {{ next_doc.title }} →</a></p>{% endif %}</article>
 	</div>
 {% elsif page.home %}{{ content }}
-{% else %}<article class="wrap essay">{{ content }}</article>{% endif %}
+{% else %}<article class="wrap essay{% if page.path == 'Keywords.md' %} keywords{% endif %}">{{ content }}</article>{% endif %}
 </main>
 <footer><div class="wrap">Ez Language · In active development</div></footer>
 </body></html>
