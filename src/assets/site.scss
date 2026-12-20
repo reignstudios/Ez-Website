@@ -68,10 +68,10 @@ pre code {color:$color-vs-idnt}
 .hero pre {margin:0;box-shadow:0 16px 36px #0005}
 .key {color:$color-vs-keys}.text {color:$color-vs-text}.comment {color:$color-vs-cmnt}.action {color:$color-vs-acts}.value {color:$color-vs-vals}
 @media(max-width:800px){
-  .split,.cards,.reader {display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-  .reader nav {position:static;display:flex;flex-wrap:wrap;font-size:.85rem}
-  .reader strong {width:100%}
-  header a {font-size:.76rem} img {width:42px}
-  .hero pre {padding:16px}
-  .reader {padding-top:18px}
+	.split,.cards,.reader {display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+	.reader nav {position:static;display:flex;flex-wrap:wrap;font-size:.85rem}
+	.reader strong {width:100%}
+	header a {font-size:.76rem} img {width:42px}
+	.hero pre {padding:16px}
+	.reader {padding-top:18px}
 }

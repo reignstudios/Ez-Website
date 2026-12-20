@@ -1,13 +1,11 @@
 <section id="keywords">
-  <h2>Keyword index</h2>
-  <div class="groups">
-  {% for group in site.data.keywords %}
-    <section class="{{ group.tone }}">
-      <h3>{{ group.title }}</h3>
-      <dl>{% for entry in group.entries %}
-        <div><dt><a href="{{ '/Docs/' | append: entry[2] | relative_url }}">{{ entry[0] }}</a></dt><dd>{{ entry[1] }}</dd></div>
-      {% endfor %}</dl>
-    </section>
-  {% endfor %}
-  </div>
+	<h2>Keyword index</h2>
+	<div class="groups">
+		{% for group in site.data.keywords %}
+		<section class="{{ group.tone }}">
+			<h3>{{ group.title }}</h3>
+			<dl>{% for entry in group.entries %}<div><dt><a href="{{ '/Docs/' | append: entry[2] | relative_url }}">{{ entry[0] }}</a></dt><dd>{{ entry[1] }}</dd></div>{% endfor %}</dl>
+		</section>
+		{% endfor %}
+	</div>
 </section>
