@@ -65,7 +65,7 @@ tr:nth-child(even) {background:#0e0e0e}
 code {font:1em/1.6 Consolas,monospace;color:$color-vs-call}
 pre {background:$color-vs-bg;padding:22px;overflow:auto;border:1px solid $color-cmd-border;border-radius:6px;tab-size:4}
 pre code {color:$color-vs-idnt}
-.hero pre {font-size:clamp(14px,1.5vw,20px);padding:2em;box-shadow:0 16px 36px #0005}
+.hero pre {margin:0;box-shadow:0 16px 36px #0005}
 .key {color:$color-vs-keys}.text {color:$color-vs-text}.comment {color:$color-vs-cmnt}.action {color:$color-vs-acts}.value {color:$color-vs-vals}
 @media(max-width:800px){
   .split,.cards,.reader {display:grid;grid-template-columns:minmax(0,1fr);gap:28px}

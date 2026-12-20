@@ -8,9 +8,17 @@ home: true
   <p>A compiled language for people who want to see where their data lives and when it goes away.</p>
   <a class="button" href="{{ '/Docs/GettingStarted.html' | relative_url }}">Get started →</a>
   <a href="{{ '/Docs/' | relative_url }}">Read the docs</a></div>
-  <pre><code class="language-ez">init()
+  <pre><code class="language-ez">aspect Beacon { var me.signal Text }
+
+entity Ship {
+    var me.beacon Beacon
+    init(msg Text) { me.beacon.signal = msg }
+}
+
+init()
 {
-    IO.print("Hello, World!")
+    ref ship = Ship("Hello, Earth!")
+    all b Beacon { IO.print(b.signal) }
 }</code></pre>
 </div></section>
 <section class="wrap samples">
