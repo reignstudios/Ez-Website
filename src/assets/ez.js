@@ -1,28 +1,16 @@
-// Colour Ez fences without interpreting example text as HTML.
-const token = /"(?:\\.|[^"\\])*"|#[^\n]*|\b\w+\b/g;
-function colour(word, next) {
-  if (word.startsWith('#')) return 'comment';
-  if (word.startsWith('"')) return 'text';
-  if (/^(if|else|for|return|take|copy|free|fail|fault|fatal)$/.test(word)) return 'action';
-  if (/^(init|func|var|ref|out|in|object|struct|enum|piece|tuple|entity|aspect|all|using|me|def|iter)$/.test(word)) return 'key';
-  if (/^(nil|true|false|\d+)$/.test(word)) return 'value';
-  if (/^[A-Z]/.test(word)) return 'type';
-  if (next === '(') return 'call';
-}
-for (const block of document.querySelectorAll('code.language-ez, .language-ez pre code')) {
-  const source = block.textContent;
-  const fragment = document.createDocumentFragment();
-  let start = 0;
-  for (const match of source.matchAll(token)) {
-    const end = match.index + match[0].length;
-    const kind = colour(match[0], source[end]);
-    if (!kind) continue;
-    const span = document.createElement('span');
-    span.className = kind;
-    span.textContent = match[0];
-    fragment.append(source.slice(start, match.index), span);
-    start = end;
+// Both Jekyll Markdown fences and homepage examples use this markup.
+const examples = document.querySelectorAll('pre > code.language-ez');
+if (examples.length) {
+  const [shiki, grammar] = await Promise.all([
+    import('https://esm.sh/shiki@3.20.0'),
+    fetch(new URL('./syntaxes/ez.tmLanguage.json', import.meta.url)).then(response => response.json())
+  ]);
+  const theme = 'dark-plus';
+  const highlighter = await shiki.createHighlighter({ langs: [grammar], themes: [theme] });
+  for (const code of examples) {
+    const html = highlighter.codeToHtml(code.textContent.replace(/\n$/, ''), {
+      lang: grammar.name, theme
+    });
+    code.parentElement.outerHTML = html;
   }
-  fragment.append(source.slice(start));
-  block.replaceChildren(fragment);
 }
