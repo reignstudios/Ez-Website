@@ -1,0 +1,37 @@
+// Theme Colors.
+@use "sass:color";
+$color-ez-blue: #0e72e8;
+$color-vs-keys: #569CD6;
+$color-vs-type: #4EC9B0;
+$color-vs-vals: #B5CEA8;
+$color-vs-text: #CE9178;
+$color-vs-call: #DCDCAA;
+$color-vs-acts: #C586C0;
+$color-vs-cmnt: #6A9955;
+$color-vs-idnt: #D4D4D4;
+$color-vs-regx: #646695;
+$color-vs-bg: #1E1E1E;
+
+$color-cmd-bg: #111;
+$color-cmd-border: rgba(#fff, 0.25);
+
+$main-bg-blue: #01142F;
+$main-bg-keys: color.adjust($color-vs-keys, $lightness: -47%, $saturation: +10%, $space: hsl);
+$main-bg-type: color.adjust($color-vs-type, $lightness: -46%, $saturation: +10%, $space: hsl);
+$main-bg-vals: color.adjust($color-vs-vals, $lightness: -64%, $saturation: +10%, $space: hsl);
+$main-bg-text: color.adjust($color-vs-text, $lightness: -52%, $saturation: +10%, $space: hsl);
+$main-bg-call: color.adjust($color-vs-call, $lightness: -67%, $saturation: +10%, $space: hsl);
+$main-bg-acts: color.adjust($color-vs-acts, $lightness: -53%, $saturation: +10%, $space: hsl);
+$main-bg-cmnt: color.adjust($color-vs-cmnt, $lightness: -36%, $saturation: +10%, $space: hsl);
+$main-bg-idnt: color.adjust($color-vs-idnt, $lightness: -70%, $saturation: -10%, $space: hsl);
+$main-bg-regx: color.adjust($color-vs-regx, $lightness: -34%, $saturation: +10%, $space: hsl);
+
+// Darken by 20%
+$color-vs-keys-dark-20: color.adjust($color-vs-keys, $lightness: -20%, $space: hsl);
+$color-vs-type-dark-20: color.adjust($color-vs-type, $lightness: -20%, $space: hsl);
+$color-vs-acts-dark-20: color.adjust($color-vs-acts, $lightness: -20%, $space: hsl);
+// Darken by 30%
+$color-vs-keys-dark-30: color.adjust($color-vs-keys, $lightness: -30%, $space: hsl);
+$color-vs-type-dark-30: color.adjust($color-vs-type, $lightness: -30%, $space: hsl);
+$color-vs-acts-dark-30: color.adjust($color-vs-acts, $lightness: -30%, $space: hsl);
+

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · Ez Language</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/EzLogo.svg' | relative_url }}">
+  <script defer src="{{ '/assets/ez.js' | relative_url }}"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+  <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/EzLogo.svg' | relative_url }}" alt="Ez"></a>
+  <a href="{{ '/Docs/' | relative_url }}" {% if page.documentation %}aria-current="true"{% endif %}>Documentation</a>
+  <a href="{{ '/Design.html' | relative_url }}" {% if page.path == 'Design.md' %}aria-current="page"{% endif %}>Design</a>
+  <a href="https://github.com/reignstudios/Ez">GitHub ↗</a>
+</nav></header>
+<main>
+{% if page.documentation %}
+  {% assign docs = site.pages | where: 'documentation', true | sort: 'nav_order' %}
+  <div class="wrap reader">
+    <nav aria-label="Documentation"><strong>Documentation</strong>
+    {% for doc in docs %}
+      {% if doc.url == page.url %}{% assign next_doc = docs[forloop.index] %}{% endif %}
+      <a href="{{ doc.url | relative_url }}" {% if doc.url == page.url %}aria-current="page"{% endif %}>{{ doc.title }}</a>
+    {% endfor %}</nav>
+    <article>{{ content | replace: '.md"', '.html"' | replace: '.md#', '.html#' }}
+    {% if next_doc %}<p class="next"><a href="{{ next_doc.url | relative_url }}">Next: {{ next_doc.title }} →</a></p>{% endif %}</article>
+  </div>
+{% elsif page.home %}{{ content }}
+{% else %}<article class="wrap essay">{{ content }}</article>{% endif %}
+</main>
+<footer><div class="wrap">Ez Language · In active development</div></footer>
+</body></html>
