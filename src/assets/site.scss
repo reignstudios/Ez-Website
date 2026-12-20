@@ -5,12 +5,13 @@
 body {margin:0; background:#000; color:$color-vs-idnt; font:16px/1.7 Verdana,sans-serif; min-height:100vh; display:grid; grid-template-rows:auto 1fr auto}
 .wrap {width:min(1120px,92%); margin:auto}
 html {--header-height:104px;scroll-padding-top:var(--header-height)}
-header {position:sticky;top:0;z-index:10;background:rgba(#000,.9);border-bottom:1px solid #242424}
-footer {border-top:1px solid #242424;color:#aaa}
+header {position:sticky;top:0;z-index:10;background:rgba(#000,.9);box-shadow:0 2px 8px #0004}
+footer {border-top:1px solid #242424;color:#ffffff;text-align:center;opacity:.35}
 header nav,.split {display:flex;align-items:center;gap:3vw}
 header a {color:white;font-size:.92rem}
 header nav {flex-wrap:wrap;row-gap:0}
-.notice {background:#302410;color:#ffe6b6;text-align:center;font-size:.85rem;line-height:1.5;padding:8px 0}
+.border {background:linear-gradient(90deg,#24242488,#144777 35%,#24242422);height:1px}
+.notice {background:radial-gradient(ellipse 70% 100% at 50% 0,#302410,#0000);color:#ffe6b6;text-align:center;font-size:.85rem;line-height:1.5;padding:8px 0}
 .notice strong {color:#ffbf54}
 .brand {margin-right:auto;padding:12px 0}
 img {display:block;width:48px;height:42px}
@@ -24,10 +25,11 @@ h2 {margin-top:2em;font-size:1.65rem}
 h3,.call {color:$color-vs-call}
 .hero {background:radial-gradient(ellipse at 55% 48%, $main-bg-blue,black 66%);padding:clamp(56px,8vw,116px) 0}
 .split>* {flex:1;min-width:0}
+.hero .split>*:first-child{align-self:flex-start}
 .hero h1 {font-size:clamp(2rem,5vw,4.2rem);letter-spacing:1px}
 h1 span {color:$color-ez-blue}
-.hero p {font-size:1.2rem;max-width:42ch;margin-bottom:2em}
-.button {display:inline-block;background:$color-ez-blue;color:white;padding:16px 24px;margin-right:18px;border-radius:5px;font-weight:bold}
+.hero p {font-size:1.2rem;max-width:42ch;margin-bottom:4em;}
+.button {display:inline-block;background:$color-ez-blue;color:white;padding:16px 24px;margin-right:18px;border-radius:5px;font-weight:bold;font-size:125%}
 .features {background:#090909;padding:42px 0 52px}
 .features h2 {margin:0 0 32px;text-align:center;font-size:2rem;color:$color-vs-idnt;}
 .cards,.reader {display:grid;gap:24px;grid-template-columns:repeat(3,1fr)}
