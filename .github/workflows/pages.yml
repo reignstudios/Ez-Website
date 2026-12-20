@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
 
 permissions:
   contents: read
@@ -22,6 +24,20 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch compiler documentation
+        uses: actions/checkout@v4
+        with:
+          repository: reignstudios/Ez
+          ref: master
+          path: upstream-ez
+          sparse-checkout: Ez.Design/Documentation
+          persist-credentials: false
+      - name: Replace the local preview snapshot
+        run: |
+          docs=upstream-ez/Ez.Design/Documentation
+          test -s "$docs/index.md"
+          rm -rf src/Docs
+          mv "$docs" src/Docs
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.4'

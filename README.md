@@ -1,7 +1,9 @@
 Ez Language Website
 ===
 
-**Foreign files: do not edit `src/Docs` here.** This directory is a snapshot of `Ez.Design/Documentation` from [the Ez compiler repository](https://github.com/reignstudios/Ez). Make corrections there alongside compiler changes. Until builds consume that directory directly, refresh by replacing the entire snapshot with the upstream directory. Jekyll supplies layout, navigation and HTML links at build time. The homepage and design notes belong to this repository.
+**Foreign files: do not edit `src/Docs` here.** Make corrections in [the compiler documentation](https://github.com/reignstudios/Ez/tree/master/Ez.Design/Documentation). The tracked snapshot is for local previews only. Each Pages build replaces it on the runner with the complete directory from `master`, including additions and deletions. No sync commits or extra credentials are needed.
+
+Pages also rebuilds daily at 06:17 UTC to pick up compiler-only changes. For an immediate refresh, choose **Actions → Deploy Ez website → Run workflow** on `main`.
 
 **Foreign syntax file:** `src/assets/syntaxes/ez.tmLanguage.json` is the Ez VS Code extension's TextMate grammar. Edit it in the extension and replace this snapshot wholesale until GitHub builds fetch it directly. Shiki loads it in the browser using the Dark+ theme; preview with Jekyll and an internet connection for the esm.sh module.
 
