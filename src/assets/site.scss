@@ -18,12 +18,12 @@ h1,h2,h3 {line-height:1.25;margin:0 0 1rem}
 h1 {font-size:2.5rem}
 h2 {margin-top:2em;font-size:1.65rem}
 h3,.call {color:$color-vs-call}
-.hero {background:radial-gradient(ellipse at 72% 48%, $main-bg-blue,black 66%);padding:clamp(56px,8vw,116px) 0}
+.hero {background:radial-gradient(ellipse at 55% 48%, $main-bg-blue,black 66%);padding:clamp(56px,8vw,116px) 0}
 .split>* {flex:1;min-width:0}
 .hero h1 {font-size:clamp(2rem,5vw,4.2rem);letter-spacing:1px}
 h1 span {color:$color-ez-blue}
 .hero p {font-size:1.2rem;max-width:42ch;margin-bottom:2em}
-.button {display:inline-block;background:$color-ez-blue;color:white;padding:11px 18px;margin-right:18px;border-radius:5px;font-weight:bold}
+.button {display:inline-block;background:$color-ez-blue;color:white;padding:16px 24px;margin-right:18px;border-radius:5px;font-weight:bold}
 .features {background:#090909;padding:42px 0 52px}
 .features h2 {margin:0 0 32px;text-align:center;font-size:2rem}
 .cards,.reader {display:grid;gap:24px;grid-template-columns:repeat(3,1fr)}

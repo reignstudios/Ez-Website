@@ -2,22 +2,30 @@
 	"name": "ez",
 	"fileTypes": ["ez"],
 	"scopeName": "source.ez",
+	"repository": {
+		"CommentVars": {
+			"begin": "`", "end": "`",
+			"name": "constant.numeric.ez",
+			"beginCaptures": { "1": { "name": "constant.numeric.ez" } },
+			"endCaptures": { "1": { "name": "constant.numeric.ez" } }
+		}
+	},
 	"patterns": [
 		{
-			"comment": "Comments.",
-			"begin": "#", "end": "\n",
+			"comment": "Comment Line.",
+			"begin": "#|//", "end": "\n",
 			"name": "comment.line",
-			"patterns": [{
-				"begin": "(`)", "end": "(`)",
-				"name": "constant.numeric.ez",
-				"beginCaptures": { "1": { "name": "constant.numeric.ez" } },
-				"endCaptures": { "1": { "name": "constant.numeric.ez" } }
-			}]
+			"patterns": [{ "include": "#CommentVars" }]
+		},{
+			"comment": "Comment Block.",
+			"begin": "/\\*", "end": "\\*/",
+			"name": "comment.line",
+			"patterns": [{ "include": "#CommentVars" }]
 		},
 		{
 			"comment": "Attributes.",
 			"match": "@\\w+",
-			"name": "constant.numeric.ez"
+			"name": "constant.regexp.ez"
 		},
 		{
 			"comment": "Initilizer Definitions.",
@@ -33,7 +41,7 @@
 		},
 		{
 			"comment": "Function Definitions.",
-			"match": "\\b(func|iter|proc)\\b\\s*(\\*)?(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*|\\()",
+			"match": "\\b(func|iter)\\b\\s*(\\*)?(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*|\\()",
 			"captures": {
 				"1": { "name": "keyword.other.ez" },
 				"2": { "name": "keyword.other.ez" },
@@ -43,7 +51,7 @@
 			}
 		},{
 			"comment": "Function Definitions - Operators.",
-			"match": "\\b(func|iter|proc)\\b\\s*(\\*)?(me|it)\\b\\s*(-|\\+|\\*|/)",
+			"match": "\\b(func|iter)\\b\\s*(\\*)?(me|it)\\b\\s*(-|\\+|\\*|/)",
 			"captures": {
 				"1": { "name": "keyword.other.ez" },
 				"2": { "name": "keyword.other.ez" },
@@ -52,12 +60,12 @@
 			}
 		},{
 			"comment": "Function Definitions - Extensions.",
-			"match": "\\b(func|iter|proc)\\s+(?=[A-Z])",
+			"match": "\\b(func|iter)\\s+(?=[A-Z])",
 			"name": "keyword.other.ez"
 		},
 		{
 			"comment": "Variable Definitions.",
-			"match": "\\b(def|in|out|var|use)\\s+(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*\\b)(\\*|\\?|\\!)?",
+			"match": "\\b(def|in|out|ref|var|use)\\s+(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*\\b)(\\*|\\!|\\?)?",
 			"captures": {
 				"1": { "name": "keyword.other.ez" },
 				"2": { "name": "support.variable.ez" },
@@ -67,14 +75,27 @@
 			}
 		},{
 			"comment": "Variable Anonymous Definitions.",
-			"match": "\\b(def|in|out|var|use)\\s+(?=[A-Z])",
+			"match": "\\b(def|in|out|ref|var|use|as|of)\\s+(?=[A-Z])",
+			"captures": {
+				"1": { "name": "keyword.other.ez" }
+			}
+		},{
+			"comment": "Use Definitions.",
+			"match": "\\b(using)\\s+(?=[A-Z]|@)",
+			"captures": {
+				"1": { "name": "keyword.other.ez" }
+			}
+		},
+		{
+			"comment": "Implimentation Definitions.",
+			"match": "\\b(impl)\\s+(?=[A-Z]|as)",
 			"captures": {
 				"1": { "name": "keyword.other.ez" }
 			}
 		},
 		{
 			"comment": "Type Definitions.",
-			"match": "\\b(aspect|def|enum|entity|module|object|piece|region|struct|trait|tuple|union)\\s+(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([A-Z]\\w*\\b)?",
+			"match": "\\b(aspect|def|enum|entity|error|memory|module|object|piece|region|struct|trait|tuple|union)\\s+(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([A-Z]\\w*\\b)?",
 			"captures": {
 				"1": { "name": "keyword.other.ez" },
 				"2": { "name": "support.variable.ez" },
@@ -85,6 +106,27 @@
 			"comment": "Temporary Definitions.",
 			"match": "(?:\\b\\s+)([a-z]\\w*)(?=\\s*=[^=])",
 			"name": "support.variable.ez"
+		},
+		{
+			"comment": "Action Keywords.",
+			"match": "\\b(all|else|for|if|is|match)\\b",
+			"name": "keyword.control.ez"
+		},{
+			"comment": "Statement Keywords.",
+			"match": "\\b(break|continue|fail|fatal|return|try|yield)\\b",
+			"name": "keyword.control.ez"
+		},{
+			"comment": "Condition Keywords.",
+			"match": "\\b(and|or)\\b",
+			"name": "keyword.control.ez"
+		},{
+			"comment": "Error Keywords.",
+			"match": "\\b(assert|fault)\\b",
+			"name": "keyword.control.ez"
+		},{
+			"comment": "Owner Keywords.",
+			"match": "\\b(copy|free|swap|take)\\b(?=\\s+(\\b|\"|\\{))",
+			"name": "constant.regexp.ez"
 		},
 		{
 			"comment": "Function Calls.",
@@ -101,7 +143,7 @@
 			"name": "entity.name.type.ez"
 		},{
 			"comment": "Type Marks.",
-			"match": "(?<=[A-Z]\\w*|\\]|<|>)(\\.|\\*|\\!|\\?|<|>)+",
+			"match": "(?<=([A-Z]\\w*)|\\]|<|>)(\\,|\\.|\\*|\\!|\\?|<|>|\\|)+",
 			"name": "keyword.other.ez"
 		},
 		{
@@ -110,34 +152,13 @@
 			"name": "constant.numeric.ez"
 		},
 		{
-			"comment": "Action Keywords.",
-			"match": "\\b(all|else|for|if|is|match)\\b",
-			"name": "keyword.control.ez"
-		},{
-			"comment": "Command Keywords.",
-			"match": "\\b(assert|copy|error|fatal|free|swap|take)\\b(?=\\s+(\\b|\"|\\{))",
-			"name": "constant.regexp"
-		},{
-			"comment": "Statement Keywords.",
-			"match": "\\b(break|continue|return|try|yield)\\b",
-			"name": "keyword.control.ez"
-		},{
-			"comment": "Condition Keywords.",
-			"match": "\\b(and|or)\\b",
-			"name": "keyword.control.ez"
-		},{
-			"comment": "Other Keywords.",
-			"match": "\\b(use|using)\\b",
-			"name": "keyword.other.ez"
-		},
-		{
 			"comment": "Parameter Definitions.",
 			"match": "\\b([a-z]\\w*)\\s+(?=[A-Z]|const|restrict|unsafe)",
 			"name": "support.variable.ez"
 		},
 		{
 			"comment": "Constant Literals.",
-			"match": "\\b(false|FALSE|NO|nil|NIL|NULL|NONE|true|TRUE|YES)\\b",
+			"match": "\\b(false|nil|null|true)\\b",
 			"name": "constant.numeric.ez"
 		},{
 			"comment": "Number Literals.",
@@ -152,7 +173,7 @@
 					"match": "\\\\\\w",
 					"name": "constant.character.escape.ez"
 				},{
-					"begin": "(`)", "end": "(`)",
+					"begin": "`", "end": "`",
 					"name": "constant.character.escape.ez",
 					"beginCaptures": { "1": { "name": "constant.character.escape.ez" } },
 					"endCaptures": { "1": { "name": "constant.character.escape.ez" } }
@@ -178,7 +199,7 @@
 		},
 		{
 			"comment": "Operators - Conditions.",
-			"match": "==|!=|!|<=|>=|<|>",
+			"match": "==|\\!=|\\!|\\?|<=|>=|<|>|\\&|\\|",
 			"name": "keyword.control.ez"
 		},{
 			"comment": "Operators - Assignment.",
