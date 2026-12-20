@@ -16,7 +16,16 @@
 	<a href="{{ '/Docs/' | relative_url }}" {% if page.documentation %}aria-current="true"{% endif %}>Documentation</a>
 	<a href="{{ '/Keywords.html' | relative_url }}" {% if page.path == 'Keywords.md' %}aria-current="page"{% endif %}>Keywords</a>
 	<a href="https://github.com/reignstudios/Ez">GitHub ↗</a>
-</nav></header>
+	<a href="https://discord.gg/ZAsGekTp3U">Discord ↗</a>
+</nav>
+<div class="notice"><p class="wrap"><strong>ATTENTION:</strong> Ez is in a pre-alpha state with many bugs, in-progress features and planned design improvements.</p></div>
+</header>
+<script>
+	const header = document.querySelector('header');
+	new ResizeObserver(() => {
+		document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
+	}).observe(header);
+</script>
 <main>
 {% if page.documentation %}
 	{% assign docs = site.pages | where: 'documentation', true | sort: 'nav_order' %}
@@ -33,5 +42,5 @@
 {% elsif page.home %}{{ content }}
 {% else %}<article class="wrap essay{% if page.path == 'Keywords.md' %} keywords{% endif %}">{{ content }}</article>{% endif %}
 </main>
-<footer><div class="wrap">Ez Language · In active development</div></footer>
+<footer><div class="wrap">Copyright © <a href="mailto:witte2008@gmail.com">Philip</a> – All rights reserved.</div></footer>
 </body></html>
