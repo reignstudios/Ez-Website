@@ -1,9 +1,0 @@
-object Foo { ... }
-object Bar { ... }
-
-object Thing
-{
-	var me.foo Foo
-	var me.bar Bar?
-	var global Thing?
-}
