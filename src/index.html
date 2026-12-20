@@ -4,54 +4,62 @@ description: A compiled language with single ownership, deterministic cleanup an
 home: true
 ---
 <section class="hero"><div class="wrap split">
-  <div><h1><span>Ez</span> Language</h1>
-  <p>A compiled language for people who want to see where their data lives and when it goes away.</p>
-  <a class="button" href="{{ '/Docs/GettingStarted.html' | relative_url }}">Get started →</a>
-  <a href="{{ '/Docs/' | relative_url }}">Read the docs</a></div>
-  <pre><code class="language-ez">aspect Beacon {
-    var me.signal Text
-}
+	<div>
+		<h1><span>Ez</span> Language</h1>
+		<p>A compiled language for people who want to see where their data lives and when it goes away.</p>
+		<a class="button" href="{{ '/Docs/GettingStarted.html' | relative_url }}">Get started →</a>
+		<a href="{{ '/Docs/' | relative_url }}">Read the docs</a>
+	</div>
+	<pre><code class="language-ez">struct Flight { var me.start Time }
+aspect Beacon { var me.signal Text }
 
-entity Spaceship {
-    var me.beacon Beacon
-    init(msg Text) { me.beacon.signal = msg }
+entity Ship {
+	var me.flight Flight
+	var me.beacon Beacon
+	init(message Text) {
+		me.flight.start = Time.now()
+		me.beacon.signal = message
+	}
 }
 
 init() {
-    ref ship = Spaceship("Hello, Earth!")
-    all b Beacon { IO.print(b.signal) }
+	ref s = Ship("Hello, Earth!")
+	all b Beacon { IO.print(b.signal) }
 }</code></pre>
 </div></section>
 <section class="wrap samples">
-  <h2>Ez in practice</h2>
-  <div class="split">
-    <div><h3>What makes a laser shot?</h3>
-      <p>In Rain’s asteroid game, each shot carries two vectors and a remaining lifetime. A <code>struct</code> keeps those fields together, so an array of shots stores the records side by side.</p>
-      <a href="{{ '/Docs/Types.html#structs' | relative_url }}">Explore inline types →</a></div>
-    <div><small>Astroids / Game / Laser.ez</small>
-<pre><code class="language-ez">struct Shot
-{
-    var me.position Vec3D
-    var me.velocity Vec3D
-    var me.life Num
+	<h2>Ez in practice</h2>
+	<div class="split">
+	<div><h3>What makes a laser shot?</h3>
+	<p>In Rain’s asteroid game, each shot carries two vectors and a remaining lifetime. A <code>struct</code> keeps those fields together, so an array of shots stores the records side by side.</p>
+	<a href="{{ '/Docs/Types.html#structs' | relative_url }}">Explore inline types →</a></div>
+	<div><small>Astroids / Game / Laser.ez</small>
+	<pre><code class="language-ez">struct Shot {
+	var me.position Vec3D
+	var me.velocity Vec3D
+	var me.life Num
 }</code></pre></div>
-  </div>
-  <div class="split">
-    <div><h3>Fill a buffer in one pass</h3>
-      <p>Given a buffer of <code>count</code> integers, the counting iterator supplies each index. The loop writes the even numbers starting at zero, with no separate increment to remember.</p>
-      <a href="{{ '/Docs/Basics.html#loops' | relative_url }}">Compare loop forms →</a></div>
-    <div><small>Ez.Examples / Arrays / Fill.ez</small>
-<pre><code class="language-ez">for i = Int.countTo(count) {
-    data[i] = i * 2
-}</code></pre></div>
-  </div>
-  <a class="browse" href="{{ '/Docs/#keywords' | relative_url }}">Browse the keyword index →</a>
+	</div>
+	<div class="split">
+		<div>
+			<h3>Fill a buffer in one pass</h3>
+			<p>Given a buffer of <code>count</code> integers, the counting iterator supplies each index. The loop writes the even numbers starting at zero, with no separate increment to remember.</p>
+			<a href="{{ '/Docs/Basics.html#loops' | relative_url }}">Compare loop forms →</a>
+		</div>
+		<div>
+			<small>Ez.Examples / Arrays / Fill.ez</small>
+			<pre><code class="language-ez">for i = Int.countTo(count) {
+	data[i] = i * 2
+}</code></pre>
+	</div>
+	</div>
+	<a class="browse" href="{{ '/Docs/#keywords' | relative_url }}">Browse the keyword index →</a>
 </section>
 <section class="features"><div class="wrap">
-  <h2>Why Ez?</h2>
-  <div class="cards">
-    <section><h3>One owner</h3><p>A window owns its buttons. A shortcut can point to a button without keeping the whole window alive.</p><a href="{{ '/Design.html#links' | relative_url }}">How weak links work →</a></section>
-    <section><h3>Predictable cleanup</h3><p>Processing a stream of records? Give each pass its own cleanup boundary so temporary objects don’t accumulate.</p><a href="{{ '/Design.html#cleanup' | relative_url }}">Explore free scopes →</a></section>
-    <section><h3>Data together</h3><p>Ez emits C. Choose which values to store inline and which data to process together across many entities.</p><a href="{{ '/Docs/Types.html' | relative_url }}">Compare types →</a></section>
-  </div>
+	<h2>Why write Ez programs?</h2>
+	<div class="cards">
+		<section><h3>One owner</h3><p>A window owns its buttons. A shortcut can point to a button without keeping the whole window alive.</p><a href="{{ '/Design.html#links' | relative_url }}">How weak links work →</a></section>
+		<section><h3>Predictable cleanup</h3><p>Processing a stream of records? Give each pass its own cleanup boundary so temporary objects don’t accumulate.</p><a href="{{ '/Design.html#cleanup' | relative_url }}">Explore free scopes →</a></section>
+		<section><h3>Data together</h3><p>Ez emits C. Choose which values to store inline and which data to process together across many entities.</p><a href="{{ '/Docs/Types.html' | relative_url }}">Compare types →</a></section>
+	</div>
 </div></section>
