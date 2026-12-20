@@ -65,6 +65,9 @@ a:hover>code {border-bottom-style:solid}
 	table {display:table;width:100%}
 	th:first-child {width:7rem}
 	.key {color:$color-vs-keys}
+	.val {color:$color-vs-vals}
+	.call {color:$color-vs-call}
+	.type {color:$color-vs-type}
 	.action {color:$color-vs-acts}
 	.lifetime {color:$color-vs-regx}
 }
