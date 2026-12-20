@@ -7,6 +7,7 @@
 	<meta name="description" content="{{ page.description | escape }}">
 	<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 	<link rel="icon" href="{{ '/assets/EzLogo_MonoDot_Blue.svg' | relative_url }}">
+	<script defer src="{{ '/assets/inline.js' | relative_url }}"></script>
 	<script type="module" src="{{ '/assets/ez.js' | relative_url }}"></script>
 </head>
 <body>
@@ -14,6 +15,7 @@
 	<a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/EzLogo_Dark_Header_v2.svg' | relative_url }}" alt="Ez"></a>
 	<a href="{{ '/Design.html' | relative_url }}" {% if page.path == 'Design.md' %}aria-current="page"{% endif %}>Design</a>
 	<a href="{{ '/Docs/' | relative_url }}" {% if page.documentation %}aria-current="true"{% endif %}>Documentation</a>
+	<a href="{{ '/Keywords.html' | relative_url }}" {% if page.path == 'Keywords.md' %}aria-current="page"{% endif %}>Keywords</a>
 	<a href="https://github.com/reignstudios/Ez">GitHub ↗</a>
 </nav></header>
 <main>
@@ -25,9 +27,8 @@
 		{% if doc.url == page.url %}{% assign next_doc = docs[forloop.index] %}{% endif %}
 		<a href="{{ doc.url | relative_url }}" {% if doc.url == page.url %}aria-current="page"{% endif %}>{{ doc.title }}</a>
 	{% endfor %}
-	<a class="shortcut" href="{{ '/Docs/#keywords' | relative_url }}">Keyword index ↓</a></nav>
+	<a class="shortcut" href="{{ '/Keywords.html' | relative_url }}">Keyword index →</a></nav>
 	<article>{{ content | replace: '.md"', '.html"' | replace: '.md#', '.html#' }}
-	{% if page.path == 'Docs/index.md' %}{% include keywords.html %}{% endif %}
 	{% if next_doc %}<p class="next"><a href="{{ next_doc.url | relative_url }}">Next: {{ next_doc.title }} →</a></p>{% endif %}</article>
 	</div>
 {% elsif page.home %}{{ content }}

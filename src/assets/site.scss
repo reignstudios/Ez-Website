@@ -30,7 +30,7 @@ h1 span {color:$color-ez-blue}
 .cards section {background:#121212;color:$color-vs-keys;border-top:2px solid;padding:26px;display:flex;flex-direction:column}
 .cards section:nth-child(2) {color:$color-vs-type}
 .cards section:last-child {color:$color-vs-acts}
-.cards h3,.groups h3,.groups a {color:inherit}
+.cards h3 {color:inherit}
 .cards p {color:$color-vs-idnt;margin-top:0}
 .samples {padding:54px 0}
 .samples h2 {margin:0}
@@ -47,12 +47,6 @@ h1 span {color:$color-ez-blue}
 .reader nav a:hover,.reader nav .shortcut {color:#83c6ff}
 .reader nav [aria-current] {background:$main-bg-type;color:$color-vs-type;border-left:3px solid}
 .shortcut {border-top:1px solid #292929;margin-top:8px}
-.groups {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:22px}
-.groups section {border-top:2px solid;background:#101010;padding:18px}
-.groups dl {margin:0}
-.groups dl div {display:grid;grid-template-columns:5rem 1fr;padding:5px 0;border-top:1px solid #222}
-.groups dt {font:bold 1.05rem/1.6 Consolas,monospace}
-.groups dd {margin:0;color:$color-vs-idnt;font-size:.88rem}
 article :target {scroll-margin-top:24px}
 article h2:target {border-left:3px solid;padding-left:12px}
 article {min-width:0;max-width:810px;overflow-wrap:anywhere}
@@ -62,7 +56,11 @@ table {display:block;overflow:auto;border-collapse:collapse}
 td,th {padding:9px 14px;border:1px solid #fff3;text-align:left}
 th {background:#1a1a1a;color:white}
 tr:nth-child(even) {background:#0e0e0e}
-code {font:1em/1.6 Consolas,monospace;color:$color-vs-call}
+code {font:1em/1.6 Consolas,monospace;color:$color-vs-idnt}
+:not(pre)>code {display:inline-block;max-width:100%;background:$color-vs-bg;padding:.06em .32em;border-radius:4px;line-height:1.35;overflow-wrap:anywhere}
+a>code {border-bottom:1px dotted currentColor}
+a:hover>code {border-bottom-style:solid}
+.lifetime {color:$color-vs-regx}
 pre {background:$color-vs-bg;padding:22px;overflow:auto;border:1px solid $color-cmd-border;border-radius:6px;tab-size:4}
 pre code {color:$color-vs-idnt}
 .hero pre {margin:0;box-shadow:0 16px 36px #0005}
