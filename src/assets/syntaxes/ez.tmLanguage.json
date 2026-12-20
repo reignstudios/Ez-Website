@@ -1,6 +1,6 @@
 {
 	"name": "ez",
-	"fileTypes": ["ez"],
+	"fileTypes": ["z"],
 	"scopeName": "source.ez",
 	"repository": {
 		"CommentVars": {
