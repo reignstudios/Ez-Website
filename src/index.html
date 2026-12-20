@@ -10,21 +10,25 @@ home: true
 		<a class="button" href="{{ '/Docs/GettingStarted.html' | relative_url }}">Get started</a>
 		<a href="{{ '/Docs/' | relative_url }}">Read the Docs →</a>
 	</div>
-	<pre><code class="language-ez">struct Flight { var me.start Time }
+	<pre><code class="language-ez">aspect Pilot { var me.name Text }
 aspect Beacon { var me.signal Text }
 
-entity Ship {
-	var me.flight Flight
+entity Rocket {
+	var me.pilot Pilot
 	var me.beacon Beacon
 	init(message Text) {
-		me.flight.start = Time.now()
+		me.pilot.name = "Neil"
 		me.beacon.signal = message
 	}
 }
 
 init() {
-	ref s = Ship("Hello, Earth!")
-	all b Beacon { IO.print(b.signal) }
+	ref apollo = Rocket("Hello, Earth!")
+	all p Pilot { p.name += " Armstrong" }
+	all p Pilot, b Beacon {
+		IO.print("This is `p.name`.")
+		IO.print(b.signal)
+	}
 }</code></pre>
 </div></section>
 <section class="wrap samples">
