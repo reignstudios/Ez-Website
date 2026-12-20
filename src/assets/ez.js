@@ -4,7 +4,7 @@ function colour(word, next) {
   if (word.startsWith('#')) return 'comment';
   if (word.startsWith('"')) return 'text';
   if (/^(if|else|for|return|take|copy|free|fail|fault|fatal)$/.test(word)) return 'action';
-  if (/^(init|func|var|ref|out|in|object|struct|entity|aspect|all|using|me)$/.test(word)) return 'key';
+  if (/^(init|func|var|ref|out|in|object|struct|enum|piece|tuple|entity|aspect|all|using|me|def|iter)$/.test(word)) return 'key';
   if (/^(nil|true|false|\d+)$/.test(word)) return 'value';
   if (/^[A-Z]/.test(word)) return 'type';
   if (next === '(') return 'call';

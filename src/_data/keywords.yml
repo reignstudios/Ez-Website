@@ -1,0 +1,42 @@
+- title: Bindings
+  tone: key
+  entries:
+    - [var, Own until scope exit, Ownership.html#owning-with-var]
+    - [ref, Borrow a value, Ownership.html#borrowing]
+    - [out, Own until moved or freed, Ownership.html#moving-ownership]
+    - [in, Receive ownership, Ownership.html#moving-ownership]
+- title: Lifetime
+  tone: action
+  entries:
+    - [take, Transfer ownership, Ownership.html#moving-ownership]
+    - [copy, Duplicate an owned tree, Ownership.html#copies]
+    - [free, Batch cleanup in a block, Ownership.html#free-scopes]
+    - ["Type!", Keep a weak link, Ownership.html#weak-references]
+- title: Data types
+  tone: type
+  entries:
+    - [enum, Name a set of constants, Types.html#enums]
+    - [struct, Store fields inline, Types.html#structs]
+    - [object, Give a value identity, Types.html#objects]
+    - [piece, Embed an owned part, Types.html]
+    - [tuple, Bundle values on the stack, Types.html]
+- title: Functions and flow
+  tone: call
+  entries:
+    - [func, Define a function, Basics.html#functions]
+    - [return, Send a result back, Basics.html#functions]
+    - [if, Test a condition, Basics.html#conditions]
+    - [else, Handle the other case, Basics.html#conditions]
+    - [for, Loop or consume an iterator, Basics.html#loops]
+- title: Entities and aspects
+  tone: value
+  entries:
+    - [aspect, Define shared data, ECS.html#declaring-aspects-and-entities]
+    - [entity, Compose aspects, ECS.html#declaring-aspects-and-entities]
+    - [all, Visit one kind of aspect, ECS.html#systems-with-all]
+- title: Error handling
+  tone: text
+  entries:
+    - [fail, Require local handling, Errors.html#fail-and-]
+    - [fault, Pass on error details, Errors.html#fault-error-types-and-]
+    - [fatal, Stop the program, Errors.html#fatal]

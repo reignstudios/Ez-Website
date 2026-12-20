@@ -13,6 +13,31 @@ home: true
     IO.print("Hello, World!")
 }</code></pre>
 </div></section>
+<section class="wrap samples">
+  <h2>Ez in practice</h2>
+  <div class="split">
+    <div><h3>What makes a laser shot?</h3>
+      <p>In Rain’s asteroid game, each shot carries two vectors and a remaining lifetime. A <code>struct</code> keeps those fields together, so an array of shots stores the records side by side.</p>
+      <a href="{{ '/Docs/Types.html#structs' | relative_url }}">Explore inline types →</a></div>
+    <div><small>Astroids / Game / Laser.ez</small>
+<pre><code class="language-ez">struct Shot
+{
+    var me.position Vec3D
+    var me.velocity Vec3D
+    var me.life Num
+}</code></pre></div>
+  </div>
+  <div class="split">
+    <div><h3>Fill a buffer in one pass</h3>
+      <p>Given a buffer of <code>count</code> integers, the counting iterator supplies each index. The loop writes the even numbers starting at zero, with no separate increment to remember.</p>
+      <a href="{{ '/Docs/Basics.html#loops' | relative_url }}">Compare loop forms →</a></div>
+    <div><small>Ez.Examples / Arrays / Fill.ez</small>
+<pre><code class="language-ez">for i = Int.countTo(count) {
+    data[i] = i * 2
+}</code></pre></div>
+  </div>
+  <a class="browse" href="{{ '/Docs/#keywords' | relative_url }}">Browse the keyword index →</a>
+</section>
 <section class="features"><div class="wrap">
   <h2>Why Ez?</h2>
   <div class="cards">

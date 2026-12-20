@@ -2,13 +2,14 @@
 ---
 {% include _css/Theme.scss %}
 * {box-sizing:border-box}
-body {margin:0; background:$main-bg-blue; color:$color-vs-idnt; font:16px/1.7 Verdana,sans-serif; min-height:100vh; display:grid; grid-template-rows:auto 1fr auto}
+body {margin:0; background:#000; color:$color-vs-idnt; font:16px/1.7 Verdana,sans-serif; min-height:100vh; display:grid; grid-template-rows:auto 1fr auto}
 .wrap {width:min(1120px,92%); margin:auto}
-header,footer {background:#000}
+header {border-bottom:1px solid #242424}
+footer {border-top:1px solid #242424;color:#aaa}
 header nav,.split {display:flex;align-items:center;gap:3vw}
 header a {color:white;font-size:.92rem}
 .brand {margin-right:auto;padding:12px 0}
-img {display:block;width:66px;height:48px}
+img {display:block;width:48px;height:42px}
 footer {padding:24px 0;font-size:.85rem}
 a {color:#83c6ff;text-decoration:none}
 a:hover {text-decoration:underline}
@@ -17,30 +18,50 @@ h1,h2,h3 {line-height:1.25;margin:0 0 1rem}
 h1 {font-size:2.5rem}
 h2 {margin-top:2em;font-size:1.65rem}
 h3,.call {color:$color-vs-call}
-.hero {background:radial-gradient(ellipse at 30% -80%,black,$main-bg-blue);padding:clamp(56px,9vw,140px) 0}
+.hero {background:radial-gradient(ellipse at 72% 48%, $main-bg-blue,black 66%);padding:clamp(56px,8vw,116px) 0}
 .split>* {flex:1;min-width:0}
 .hero h1 {font-size:clamp(2rem,5vw,4.2rem);letter-spacing:1px}
 h1 span {color:$color-ez-blue}
 .hero p {font-size:1.2rem;max-width:42ch;margin-bottom:2em}
 .button {display:inline-block;background:$color-ez-blue;color:white;padding:11px 18px;margin-right:18px;border-radius:5px;font-weight:bold}
-.features {background:$main-bg-type;padding:56px 0 80px}
+.features {background:#090909;padding:42px 0 52px}
 .features h2 {margin:0 0 32px;text-align:center;font-size:2rem}
 .cards,.reader {display:grid;gap:24px;grid-template-columns:repeat(3,1fr)}
-.cards section {background:#0004;border-top:3px solid $color-vs-keys;padding:26px;display:flex;flex-direction:column}
-.cards section:nth-child(2) {border-color:$color-vs-type}
-.cards section:last-child {border-color:$color-vs-acts}
+.cards section {background:#121212;color:$color-vs-keys;border-top:2px solid;padding:26px;display:flex;flex-direction:column}
+.cards section:nth-child(2) {color:$color-vs-type}
+.cards section:last-child {color:$color-vs-acts}
+.cards h3,.groups h3,.groups a {color:inherit}
+.cards p {color:$color-vs-idnt;margin-top:0}
+.samples {padding:54px 0}
+.samples h2 {margin:0}
+.samples .split {padding:28px 0;border-bottom:1px solid #292929}
+.samples small {color:#aaa;font-family:Consolas,monospace}
+.samples pre {margin:6px 0}
+.browse {display:inline-block;margin-top:28px}
 .cards a {margin-top:auto}
 .reader,.essay {padding:54px 0 90px}
 .reader {grid-template-columns:230px minmax(0,1fr);gap:5vw}
 .reader nav {align-self:start;position:sticky;top:24px}
 .reader nav>* {display:block;padding:7px 12px}
-.reader [aria-current] {background:#ffffff0c;border-left:3px solid $color-vs-type}
+.reader nav a {color:#bbb}
+.reader nav a:hover,.reader nav .shortcut {color:#83c6ff}
+.reader nav [aria-current] {background:$main-bg-type;color:$color-vs-type;border-left:3px solid}
+.shortcut {border-top:1px solid #292929;margin-top:8px}
+.groups {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:22px}
+.groups section {border-top:2px solid;background:#101010;padding:18px}
+.groups dl {margin:0}
+.groups dl div {display:grid;grid-template-columns:5rem 1fr;padding:5px 0;border-top:1px solid #222}
+.groups dt {font:bold 1.05rem/1.6 Consolas,monospace}
+.groups dd {margin:0;color:$color-vs-idnt;font-size:.88rem}
+article :target {scroll-margin-top:24px}
+article h2:target {border-left:3px solid;padding-left:12px}
 article {min-width:0;max-width:810px;overflow-wrap:anywhere}
 article h1,.next {border-bottom:1px solid #fff3;padding-bottom:16px}
 article h3,.next {margin-top:2em}
 table {display:block;overflow:auto;border-collapse:collapse}
 td,th {padding:9px 14px;border:1px solid #fff3;text-align:left}
-th {background:#0004}
+th {background:#1a1a1a;color:white}
+tr:nth-child(even) {background:#0e0e0e}
 code {font:1em/1.6 Consolas,monospace;color:$color-vs-call}
 pre {background:$color-vs-bg;padding:22px;overflow:auto;border:1px solid $color-cmd-border;border-radius:6px;tab-size:4}
 pre code {color:$color-vs-idnt}
