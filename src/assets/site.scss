@@ -4,7 +4,8 @@
 * {box-sizing:border-box}
 body {margin:0; background:#000; color:$color-vs-idnt; font:16px/1.7 Verdana,sans-serif; min-height:100vh; display:grid; grid-template-rows:auto 1fr auto}
 .wrap {width:min(1120px,92%); margin:auto}
-header {border-bottom:1px solid #242424}
+html {--header-height:67px;scroll-padding-top:var(--header-height)}
+header {position:sticky;top:0;z-index:10;background:rgba(#000,.95);border-bottom:1px solid #242424}
 footer {border-top:1px solid #242424;color:#aaa}
 header nav,.split {display:flex;align-items:center;gap:3vw}
 header a {color:white;font-size:.92rem}
@@ -41,7 +42,7 @@ h1 span {color:$color-ez-blue}
 .cards a {margin-top:auto}
 .reader,.essay {padding:54px 0 90px}
 .reader {grid-template-columns:230px minmax(0,1fr);gap:5vw}
-.reader nav {align-self:start;position:sticky;top:24px}
+.reader nav {align-self:start;position:sticky;top:calc(var(--header-height) + 24px);max-height:calc(100vh - var(--header-height) - 24px);overflow:auto}
 .reader nav>* {display:block;padding:7px 12px}
 .reader nav a {color:#bbb}
 .reader nav a:hover,.reader nav .shortcut {color:#83c6ff}
@@ -67,9 +68,13 @@ pre code {color:$color-vs-idnt}
 .key {color:$color-vs-keys}.text {color:$color-vs-text}.comment {color:$color-vs-cmnt}.action {color:$color-vs-acts}.value {color:$color-vs-vals}
 @media(max-width:800px){
 	.split,.cards,.reader {display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-	.reader nav {position:static;display:flex;flex-wrap:wrap;font-size:.85rem}
+	.reader nav {position:static;display:flex;flex-wrap:wrap;font-size:.85rem;max-height:none}
 	.reader strong {width:100%}
 	header a {font-size:.76rem} img {width:42px}
 	.hero pre {padding:16px}
 	.reader {padding-top:18px}
+}
+@media(max-width:440px){
+	header nav {gap:2vw}
+	header a {font-size:clamp(.6rem,2.9vw,.76rem);white-space:nowrap}
 }
