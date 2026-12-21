@@ -26,7 +26,12 @@ h1 {font-size:2.5rem}
 h2 {margin-top:2em;font-size:1.65rem}
 h3 {color:$color-vs-regx}
 .call {color:$color-vs-call}
-.hero {background:radial-gradient(ellipse at 55% 118%, $main-bg-blue,black 76%);padding:clamp(36px,8vw,96px) 0}
+.hero {
+	background:
+		radial-gradient(circle, rgba($color-ez-blue,.2) .7px, transparent 1.2px) center / 12px 12px,
+		radial-gradient(ellipse at 55% 118%, $main-bg-blue,#000 76%);
+	padding:clamp(36px,8vw,96px) 0;
+}
 .split>* {flex:1;min-width:0}
 .split>*:first-child{align-self:flex-start}
 .hero h1 {font-size:clamp(2rem,5vw,4.2rem);letter-spacing:1px}
