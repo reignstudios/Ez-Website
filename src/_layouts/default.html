@@ -13,10 +13,9 @@
 <header><nav class="wrap" aria-label="Main">
 	<a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/EzLogo_Dark_Header_v2.svg' | relative_url }}" alt="Ez"></a>
 	<a class="disabled">Play</a>
-	<a class="disabled">Plan</a>
 	<a href="{{ '/Design.html' | relative_url }}" {% if page.path == 'Design.md' %}aria-current="page"{% endif %}>Design</a>
 	<a href="{{ '/Docs/' | relative_url }}" {% if page.documentation %}aria-current="true"{% endif %}>Documentation</a>
-	<a href="{{ '/Keywords.html' | relative_url }}" {% if page.path == 'Keywords.md' %}aria-current="page"{% endif %}>Keywords</a>
+	<!--<a href="{{ '/Keywords.html' | relative_url }}" {% if page.path == 'Keywords.md' %}aria-current="page"{% endif %}>Keywords</a>-->
 	<a href="https://discord.gg/ZAsGekTp3U">Discord <b>↗</b></a>
 	<a href="https://github.com/reignstudios/Ez">GitHub <b>↗</b></a>
 </nav>

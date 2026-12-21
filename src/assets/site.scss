@@ -40,6 +40,7 @@ h3 {color:$color-vs-regx}
 .button:hover {background:#fff;color:#000;text-decoration:none}
 .features {background:#090909;padding:42px 0 52px}
 .features h2 {margin:0 0 32px;text-align:center;font-size:2rem;color:$color-vs-idnt;}
+.features h2 code {display:block}
 .cards,.reader {display:grid;gap:24px;grid-template-columns:repeat(3,1fr)}
 .cards section {background:#121212;color:$color-vs-call;border-top:2px solid;padding:26px;display:flex;flex-direction:column}
 .cards section:nth-child(2) {color:$color-vs-tvar}
@@ -69,16 +70,16 @@ article {min-width:0;max-width:810px;overflow-wrap:anywhere}
 article h1,.next {border-bottom:1px solid #fff3;padding-bottom:16px;color:$color-vs-idnt}
 article h3,.next {margin-top:2em}
 article .next>a {color:$color-vs-call}
-table {display:block;overflow:auto;border-collapse:collapse}
+table {width:100%;border-collapse:collapse}
 td,th {padding:9px 14px;border:1px solid #fff3;text-align:left}
 th {background:#1a1a1a;color:white}
 tr:nth-child(even) {background:#0e0e0e}
 code {font:1em/1.6 Consolas,monospace;color:$color-vs-idnt}
-:not(pre)>code {display:inline-block;max-width:100%;background:$color-vs-bg;padding:.06em .32em;border-radius:4px;line-height:1.35;overflow-wrap:anywhere;border:1px solid rgba($color-cmd-border,0.1)}
+th,code {overflow-wrap:normal;word-break:normal;hyphens:none}
+:not(pre)>code {display:inline-block;max-width:100%;background:$color-vs-bg;padding:.06em .32em;border-radius:4px;line-height:1.35;border:1px solid rgba($color-cmd-border,0.1)}
 a>code {border-bottom:1px dotted currentColor}
 a:hover>code {border-bottom-style:solid}
 .keywords {
-	table {display:table;width:100%}
 	th:first-child {width:7rem}
 	.key {color:$color-vs-keys}
 	.val {color:$color-vs-vals}
