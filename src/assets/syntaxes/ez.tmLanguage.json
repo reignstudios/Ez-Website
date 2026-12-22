@@ -41,7 +41,7 @@
 		},
 		{
 			"comment": "Function Definitions.",
-			"match": "\\b(func|iter)\\b\\s*(\\*)?(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*|\\()",
+			"match": "\\b(func|iter)\\b\\s*(\\*)?(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*|\\(|-|\\+|\\*|/|(\\[\\]))",
 			"captures": {
 				"1": { "name": "keyword.other.ez" },
 				"2": { "name": "keyword.other.ez" },
@@ -49,19 +49,6 @@
 				"4": { "name": "constant.numeric.ez" },
 				"5": { "name": "entity.name.function.define.ez" }
 			}
-		},{
-			"comment": "Function Definitions - Operators.",
-			"match": "\\b(func|iter)\\b\\s*(\\*)?(me|it)\\b\\s*(-|\\+|\\*|/)",
-			"captures": {
-				"1": { "name": "keyword.other.ez" },
-				"2": { "name": "keyword.other.ez" },
-				"3": { "name": "support.variable.ez" },
-				"4": { "name": "entity.name.function.define.ez" }
-			}
-		},{
-			"comment": "Function Definitions - Extensions.",
-			"match": "\\b(func|iter)\\s+(?=[A-Z])",
-			"name": "keyword.other.ez"
 		},
 		{
 			"comment": "Variable Definitions.",

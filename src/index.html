@@ -11,10 +11,10 @@ home: true
 			<a class="button" href="{{ '/Docs/GettingStarted.html' | relative_url }}">Get started</a>
 			<a href="{{ '/Docs/' | relative_url }}">Read the Docs →</a>
 		</div>
-		<pre><code class="language-ez">aspect Pilot { var me.name Text }
+		<pre><code class="language-ez"># Ez has a first-class ECS.
+aspect Pilot { var me.name Text }
 aspect Beacon { var me.signal Text }
-
-entity Rover {
+entity Rover { # Can have aspects.
 	var me.pilot Pilot
 	var me.beacon Beacon
 	init(message Text) {
@@ -23,7 +23,7 @@ entity Rover {
 	}
 }
 
-init() {
+init() { # Program entry.
 	ref apollo = Rover("Hello, Earth!")
 	all p Pilot { p.name += " Armstrong" }
 	all p Pilot, b Beacon {
@@ -65,8 +65,8 @@ init() {
 			<a href="{{ '/Docs/Basics.html#loops' | relative_url }}">Compare loop forms →</a>
 		</div>
 		<div>
-			<div class="comment"># Ez.Examples / Arrays / Fill.z</div>
-			<pre><code class="language-ez">for i = Int.countTo(count) {
+			<div class="comment"># Ez.Examples / Arrays / Buffer.z</div>
+			<pre><code class="language-ez">for i = Int.countTo(len) {
 	data[i] = i * 2
 }</code></pre>
 		</div>

@@ -28,7 +28,7 @@ h3 {color:$color-vs-regx}
 .call {color:$color-vs-call}
 .hero {
 	background:
-		radial-gradient(circle, rgba($color-ez-blue,.2) .7px, transparent 1.2px) center / 12px 12px,
+		radial-gradient(circle, rgba($color-ez-blue,.1) .7px, transparent 1.2px) center / 12px 12px,
 		radial-gradient(ellipse at 55% 118%, $main-bg-blue,#000 76%);
 	padding:clamp(36px,8vw,96px) 0;
 }
@@ -44,7 +44,7 @@ h3 {color:$color-vs-regx}
 .button {display:inline-block;background:$color-ez-blue;color:white;padding:16px 24px;margin-right:18px;border-radius:5px;font-weight:bold;font-size:125%}
 .button:hover {background:#fff;color:#000;text-decoration:none}
 .features {background:#090909;padding:42px 0 52px}
-.features h2 {margin:0 0 32px;text-align:center;font-size:2rem;color:$color-vs-idnt;}
+.features h2 {margin:0 0 32px;text-align:center;font-size:2rem;color:$color-vs-idnt}
 .features h2 code {display:block}
 .cards,.reader {display:grid;gap:24px;grid-template-columns:repeat(3,1fr)}
 .cards section {background:#121212;color:$color-vs-call;border-top:2px solid;padding:26px;display:flex;flex-direction:column}
@@ -99,6 +99,7 @@ pre {background:$color-vs-bg;padding:22px;overflow:auto;border:1px solid $color-
 pre code {color:$color-vs-idnt}
 .hero pre {margin:0;box-shadow:0 16px 36px #0005}
 @media(max-width:800px){
+	.features h2 {font-size:1.5rem}
 	.split,.cards,.reader {display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 	.reader nav {position:static;display:flex;flex-wrap:wrap;font-size:.85rem;max-height:none}
 	.reader strong {width:100%}
