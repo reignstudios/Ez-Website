@@ -1,5 +1,5 @@
 // Both Jekyll Markdown fences and homepage examples use this markup.
-const examples = document.querySelectorAll('pre > code.language-ez');
+const examples = document.querySelectorAll('pre > code.language-ez, pre > code.language-Ez');
 if (examples.length) {
   const [shiki, grammar] = await Promise.all([
     import('https://esm.sh/shiki@3.20.0'),

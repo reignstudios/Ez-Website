@@ -15,7 +15,7 @@
 	<a class="disabled">Play</a>
 	<a href="{{ '/Design.html' | relative_url }}" {% if page.path == 'Design.md' %}aria-current="page"{% endif %}>Design</a>
 	<a href="{{ '/Docs/' | relative_url }}" {% if page.documentation %}aria-current="true"{% endif %}>Documentation</a>
-	<!--<a href="{{ '/Keywords.html' | relative_url }}" {% if page.path == 'Keywords.md' %}aria-current="page"{% endif %}>Keywords</a>-->
+	<!--<a href="{{ '/Docs/KeywordIndex.html' | relative_url }}" {% if page.path == 'Docs/KeywordIndex.md' %}aria-current="page"{% endif %}>Keywords</a>-->
 	<a href="https://discord.gg/ZAsGekTp3U">Discord <b>↗</b></a>
 	<a href="https://github.com/reignstudios/Ez">GitHub <b>↗</b></a>
 </nav>
@@ -30,25 +30,41 @@
 </script>
 <main>
 {% assign docs = site.pages | where: 'documentation', true | sort: 'nav_order' %}
+{% comment %}The documentation and the specification share one reader: a sidebar grouped by folder, and the page.{% endcomment %}
 {% if page.documentation %}
-	{% assign sections = docs | group_by: 'dir' %}
+	{% assign reader_pages = docs %}{% assign reader_root = '/Docs/' %}{% assign reader_name = 'Documentation' %}
+{% elsif page.specification %}
+	{% assign reader_pages = site.pages | where: 'specification', true | sort: 'nav_order' %}{% assign reader_root = '/Specification/' %}{% assign reader_name = 'Specification' %}
+{% endif %}
+{% if reader_pages %}
+	{% assign sections = reader_pages | group_by: 'dir' %}
 	<div class="wrap reader">
-	<nav aria-label="Documentation"><strong>Documentation</strong>
+	<nav aria-label="{{ reader_name }}"><strong>{{ reader_name }}</strong>
 	{% for section in sections %}
 		{% comment %}Each folder is a collapsible group; only the one holding the current page starts open.{% endcomment %}
-		{% unless section.name == '/Docs/' %}
+		{% unless section.name == reader_root %}
 			<details{% if section.name == page.dir %} open{% endif %}>
-			<summary class="doc-section">{{ section.name | remove_first: '/Docs/' | split: '/' | join: ' / ' | replace: '-', ' ' | replace: '_', ' ' | escape }}</summary>
+			<summary class="doc-section">{{ section.name | remove_first: reader_root | split: '/' | join: ' / ' | replace: '-', ' ' | replace: '_', ' ' | escape }}</summary>
 		{% endunless %}
 		{% for doc in section.items %}
 			{% if previous_url == page.url %}{% assign next_doc = doc %}{% endif %}
 			{% assign previous_url = doc.url %}
 			<a href="{{ doc.url | relative_url }}" {% if doc.url == page.url %}aria-current="page"{% endif %}>{{ doc.title | escape }}</a>
 		{% endfor %}
-		{% unless section.name == '/Docs/' %}</details>{% endunless %}
+		{% unless section.name == reader_root %}</details>{% endunless %}
 	{% endfor %}
-	<a class="shortcut" href="{{ '/Keywords.html' | relative_url }}">Keyword index →</a></nav>
-	<article>{{ content | replace: '.md"', '.html"' | replace: '.md#', '.html#' }}
+	{% if page.documentation %}
+	<a class="shortcut" href="{{ '/Docs/KeywordIndex.html' | relative_url }}">Keyword index →</a>
+	<a class="shortcut" href="{{ '/Specification/' | relative_url }}">Specification →</a></nav>
+	{% else %}
+	<a class="shortcut" href="{{ '/Docs/' | relative_url }}">Documentation →</a></nav>
+	{% endif %}
+	{% assign body = content %}
+	{% if page.specification %}
+		{% comment %}The compiler repository keeps these pages in Ez.Design/Specification, beside Overview.md and Documentation.{% endcomment %}
+		{% assign body = body | replace: 'href="../Overview.md', 'href="./' | replace: 'href="../Documentation/', 'href="../Docs/' %}
+	{% endif %}
+	<article{% if page.path == 'Docs/KeywordIndex.md' %} class="keywords"{% endif %}>{{ body | replace: '.md"', '.html"' | replace: '.md#', '.html#' }}
 	{% if next_doc %}<p class="next"><a href="{{ next_doc.url | relative_url }}">Next: {{ next_doc.title }} →</a></p>{% endif %}</article>
 	</div>
 {% else %}
@@ -60,7 +76,7 @@
 		{% assign body = content | replace: prefix, 'href="https://ez-lang.com/Docs/' | replace: 'href="https://ez-lang.com/Docs/"', overview %}
 	{% endif %}
 	{% if page.home %}{{ body }}
-	{% else %}<article class="wrap essay{% if page.path == 'Keywords.md' %} keywords{% endif %}">{{ body }}</article>{% endif %}
+	{% else %}<article class="wrap essay">{{ body }}</article>{% endif %}
 {% endif %}
 </main>
 <footer>

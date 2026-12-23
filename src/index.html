@@ -40,7 +40,7 @@ init() { # Program entry.
 		<div class="cards">
 			<section><h3>Obvious Ownership</h3><p>A window owns its buttons. A shortcut can point to a button without keeping the whole window alive.</p><a href="{{ '/Design.html#links' | relative_url }}">How weak links work →</a></section>
 			<section><h3>Predictable Cleanup</h3><p>Processing a stream of records? Give each pass its own cleanup boundary so temporary objects don’t accumulate.</p><a href="{{ '/Design.html#cleanup' | relative_url }}">Explore free scopes →</a></section>
-			<section><h3>Data Together</h3><p>Ez emits C. Choose which values to store inline and which data to process together across many entities.</p><a href="{{ '/Docs/Types.html' | relative_url }}">Compare types →</a></section>
+			<section><h3>Data Together</h3><p>Ez emits C. Choose which values to store inline and which data to process together across many entities.</p><a href="{{ '/Docs/Types/' | relative_url }}">Compare types →</a></section>
 		</div>
 	</div>
 </section>
@@ -48,7 +48,7 @@ init() { # Program entry.
 	<div class="split">
 		<div><h3>What makes a laser shot?</h3>
 		<p>In Rain’s asteroid game, each shot carries two vectors and a remaining lifetime. A <code>struct</code> keeps those fields together, so an array of shots stores the records side by side.</p>
-		<a href="{{ '/Docs/Types.html#structs' | relative_url }}">Explore inline types →</a></div>
+		<a href="{{ '/Docs/Types/Struct.html' | relative_url }}">Explore inline types →</a></div>
 		<div>
 			<div class="comment"># Astroids / Game / Laser.z</div>
 			<pre><code class="language-ez">struct Shot {
@@ -62,7 +62,7 @@ init() { # Program entry.
 		<div>
 			<h3>Fill a buffer in one pass</h3>
 			<p>Given a buffer of <code>count</code> integers, the counting iterator supplies each index. The loop writes the even numbers starting at zero, with no separate increment to remember.</p>
-			<a href="{{ '/Docs/Basics.html#loops' | relative_url }}">Compare loop forms →</a>
+			<a href="{{ '/Docs/Basics/Loops.html' | relative_url }}">Compare loop forms →</a>
 		</div>
 		<div>
 			<div class="comment"># Ez.Examples / Arrays / Buffer.z</div>
@@ -71,5 +71,5 @@ init() { # Program entry.
 }</code></pre>
 		</div>
 	</div>
-	<a class="browse" href="{{ '/Keywords.html' | relative_url }}">Browse the keyword index →</a>
+	<a class="browse" href="{{ '/Docs/KeywordIndex.html' | relative_url }}">Browse the keyword index →</a>
 </section>

@@ -30,18 +30,21 @@ jobs:
           repository: reignstudios/Ez
           ref: master
           path: upstream-ez
-          sparse-checkout: Ez.Design/Documentation
+          sparse-checkout: Ez.Design
           persist-credentials: false
-      - name: Replace local mockups with compiler documentation
-        run: |
-          docs=upstream-ez/Ez.Design/Documentation
-          test -s "$docs/index.md"
-          rm -rf src/Docs
-          mv "$docs" src/Docs
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.4'
           bundler-cache: true
+      - name: Replace local mockups with compiler documentation and specification
+        run: |
+          design=upstream-ez/Ez.Design
+          test -s "$design/Documentation/index.md"
+          test -s "$design/Specification/Types.md"
+          rm -rf src/Docs src/Specification
+          mv "$design/Documentation" src/Docs
+          mv "$design/Specification" src/Specification
+          ruby tools/spec_front_matter.rb src/Specification "$design/Overview.md"
       - uses: actions/configure-pages@v5
         id: pages
       - name: Build Jekyll site

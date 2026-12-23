@@ -9,3 +9,7 @@ defaults:
       path: Docs
     values:
       documentation: true
+  - scope:
+      path: Specification
+    values:
+      specification: true

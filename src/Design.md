@@ -26,7 +26,7 @@ history.push(take shape)
 
 `out` makes the caller responsible for handing the value on or explicitly freeing it. `in` tells you the receiver accepts that responsibility. `take` marks the last use of this binding. The compiler can check the handoff without duplicating the shape. Ordinary calls stay short because borrowing is already the default for reference parameters.
 
-[See a complete ownership example]({{ '/Docs/Ownership.html#moving-ownership' | relative_url }}).
+[See a complete ownership example]({{ '/Docs/Ownership/InAndOut.html' | relative_url }}).
 
 ## Choose a cleanup boundary {#cleanup}
 
@@ -34,10 +34,10 @@ Imagine exporting a thousand drawings. Each export creates temporary paths and b
 
 The distinction matters for safety: delaying destruction doesn’t give a moved binding back to its previous owner. Ownership still determines which names you can use.
 
-The **`region` design** approaches lifetime from the allocation side. An arena for one export would group allocations by their intended lifetime. A document that survives the export must never depend on a pointer into that temporary arena. This is a design goal; the [documented free scopes]({{ '/Docs/Ownership.html#free-scopes' | relative_url }}) are the starting point for current code.
+The **`region` design** approaches lifetime from the allocation side. An arena for one export would group allocations by their intended lifetime. A document that survives the export must never depend on a pointer into that temporary arena. This is a design goal; the [documented free scopes]({{ '/Docs/Ownership/FreeScopes.html' | relative_url }}) are the starting point for current code.
 
 ## Process the data you need
 
 A canvas can contain labels, pictures and paths. A pass that moves everything needs positions, but it has no use for font names or image pixels. That’s the motivation for the entity component system: describe a shared piece of data as an aspect and work across the entities that have it.
 
-The ECS is evolving. See [Entities and aspects]({{ '/Docs/ECS.html' | relative_url }}) for the current model.
+The ECS is evolving. See [Entities and aspects]({{ '/Docs/ECS/' | relative_url }}) for the current model.
