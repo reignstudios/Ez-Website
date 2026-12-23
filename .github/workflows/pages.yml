@@ -32,7 +32,7 @@ jobs:
           path: upstream-ez
           sparse-checkout: Ez.Design/Documentation
           persist-credentials: false
-      - name: Replace the local preview snapshot
+      - name: Replace local mockups with compiler documentation
         run: |
           docs=upstream-ez/Ez.Design/Documentation
           test -s "$docs/index.md"

@@ -65,6 +65,14 @@ h3 {color:$color-vs-regx}
 .reader nav {align-self:start;position:sticky;top:calc(var(--header-height) + 24px);max-height:calc(100vh - var(--header-height) - 24px);overflow:auto}
 .reader nav>* {display:block;padding:7px 12px}
 .reader nav a {color:#bbb}
+.reader nav strong {color:$color-vs-type}
+.reader nav details {padding:0}
+.reader nav details>* {display:block;padding:7px 12px}
+.reader nav .doc-section {color:$color-vs-cmnt;font-weight:bold;border-top:1px solid #292929;margin-top:10px;overflow-wrap:anywhere;cursor:pointer;list-style:none}
+.reader nav .doc-section::-webkit-details-marker {display:none}
+.reader nav .doc-section::before {content:"+ "}
+.reader nav details[open]>.doc-section::before {content:"# "}
+.reader nav .doc-section:hover {color:#83c6ff}
 .reader nav a:hover,
 .reader nav .shortcut {color:#83c6ff}
 .reader nav [aria-current] {background:$main-bg-type;color:$color-vs-type;border-left:3px solid}
@@ -102,7 +110,8 @@ pre code {color:$color-vs-idnt}
 	.features h2 {font-size:1.5rem}
 	.split,.cards,.reader {display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 	.reader nav {position:static;display:flex;flex-wrap:wrap;font-size:.85rem;max-height:none}
-	.reader strong {width:100%}
+	.reader strong,.reader nav details {width:100%}
+	.reader nav details>a {display:inline-block}
 	header a {font-size:.76rem} img {width:42px}
 	.hero pre {padding:16px}
 	.reader {padding-top:18px}

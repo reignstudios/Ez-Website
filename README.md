@@ -1,7 +1,14 @@
 Ez Language Website
 ===
 
-**Foreign files: do not edit `src/Docs` here.** Make corrections in [the compiler documentation](https://github.com/reignstudios/Ez/tree/master/Ez.Design/Documentation). The tracked snapshot is for local previews only. Each Pages build replaces it on the runner with the complete directory from `master`, including additions and deletions. No sync commits or extra credentials are needed.
+**`src/Docs` contains local layout mockups only.** Open `/Docs/` to preview them. Links from other pages to individual compiler topics use the live site during mockup previews. Each Pages build replaces the entire directory with [the compiler documentation](https://github.com/reignstudios/Ez/tree/master/Ez.Design/Documentation) from `master`. Make real content changes there.
+
+### Documentation folders
+
+- Keep `index.md` at the root with the lowest numeric `nav_order`. Reserve `mockup: true` for the local index.
+- Give each Markdown page a `title` and numeric `nav_order` in YAML front matter. The sidebar groups pages by directory, with no heading for root pages. Folder names become headings (`Language/Control-Flow` → `Language / Control Flow`). No folder index is required.
+- The lowest `nav_order` in each folder determines its position. Pages within a folder follow `nav_order`, and **Next** follows the sidebar across folders. Use distinct numbers and leave gaps for additions.
+- Use relative Markdown links like `[Tables](../Language/Mockup2.md)` between folders. Moving files changes their public URLs; update inbound links in the compiler and website together.
 
 Pages also rebuilds daily at 06:17 UTC to pick up compiler-only changes. For an immediate refresh, choose **Actions → Deploy Ez website → Run workflow** on `main`.
 
