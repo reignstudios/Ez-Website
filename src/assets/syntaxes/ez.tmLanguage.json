@@ -28,16 +28,17 @@
 			"name": "constant.regexp.ez"
 		},
 		{
+			"comment": "Copy Definitions.",
+			"match": "\\b(copy)\\b\\s*(?=\\()",
+			"name": "keyword.other.ez"
+		},
+		{
 			"comment": "Initilizer Definitions.",
 			"match": "\\b(fini|init)\\b\\s*([a-z]\\w*\\b)?",
 			"captures": {
 				"1": { "name": "keyword.other.ez" },
-				"2": { "name": "support.variable.ez" }
+				"2": { "name": "entity.name.function.define.ez" }
 			}
-		},{
-			"comment": "Initilizer Definitions - Extensions.",
-			"match": "\\b(fini|init)\\s+(?=[A-Z])",
-			"name": "keyword.other.ez"
 		},
 		{
 			"comment": "Function Definitions.",
