@@ -6,6 +6,10 @@ defaults:
     values:
       layout: default
   - scope:
+      path: Design
+    values:
+      design: true
+  - scope:
       path: Docs
     values:
       documentation: true

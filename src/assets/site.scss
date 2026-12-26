@@ -61,7 +61,7 @@ h3 {color:$color-vs-regx}
 .browse {display:inline-block;margin-top:28px;color:$color-vs-call}
 .cards a {margin-top:auto;color:#fff8}
 .reader,.essay {padding:54px 0 90px}
-.reader {grid-template-columns:230px minmax(0,1fr);gap:5vw}
+.reader {grid-template-columns:230px minmax(0,1fr);gap:2vw}
 .reader nav {align-self:start;position:sticky;top:calc(var(--header-height) + 24px);max-height:calc(100vh - var(--header-height) - 24px);overflow:auto}
 .reader nav>* {display:block;padding:7px 12px}
 .reader nav a {color:#bbb}
@@ -79,7 +79,7 @@ h3 {color:$color-vs-regx}
 .shortcut {border-top:1px solid #292929;margin-top:8px}
 article :target {scroll-margin-top:24px}
 article h2:target {border-left:3px solid;padding-left:12px}
-article {min-width:0;max-width:810px;overflow-wrap:anywhere}
+article {min-width:0}
 article h1,.next {border-bottom:1px solid #fff3;padding-bottom:16px;color:$color-vs-idnt}
 article h3,.next {margin-top:2em}
 article .next>a {color:$color-vs-call}

@@ -13,9 +13,8 @@
 <header><nav class="wrap" aria-label="Main">
 	<a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/EzLogo_Dark_Header_v2.svg' | relative_url }}" alt="Ez"></a>
 	<a class="disabled">Play</a>
-	<a href="{{ '/Design.html' | relative_url }}" {% if page.path == 'Design.md' %}aria-current="page"{% endif %}>Design</a>
+	<a href="{{ '/Design/' | relative_url }}" {% if page.design %}aria-current="true"{% endif %}>Design</a>
 	<a href="{{ '/Docs/' | relative_url }}" {% if page.documentation %}aria-current="true"{% endif %}>Documentation</a>
-	<!--<a href="{{ '/Docs/KeywordIndex.html' | relative_url }}" {% if page.path == 'Docs/KeywordIndex.md' %}aria-current="page"{% endif %}>Keywords</a>-->
 	<a href="https://discord.gg/ZAsGekTp3U">Discord <b>↗</b></a>
 	<a href="https://github.com/reignstudios/Ez">GitHub <b>↗</b></a>
 </nav>
@@ -30,8 +29,10 @@
 </script>
 <main>
 {% assign docs = site.pages | where: 'documentation', true | sort: 'nav_order' %}
-{% comment %}The documentation and the specification share one reader: a sidebar grouped by folder, and the page.{% endcomment %}
-{% if page.documentation %}
+{% comment %}The design pages, the documentation and the specification share one reader: a sidebar grouped by folder, and the page.{% endcomment %}
+{% if page.design %}
+	{% assign reader_pages = site.pages | where: 'design', true | sort: 'nav_order' %}{% assign reader_root = '/Design/' %}{% assign reader_name = 'Design' %}
+{% elsif page.documentation %}
 	{% assign reader_pages = docs %}{% assign reader_root = '/Docs/' %}{% assign reader_name = 'Documentation' %}
 {% elsif page.specification %}
 	{% assign reader_pages = site.pages | where: 'specification', true | sort: 'nav_order' %}{% assign reader_root = '/Specification/' %}{% assign reader_name = 'Specification' %}
@@ -54,12 +55,19 @@
 		{% unless section.name == reader_root %}</details>{% endunless %}
 	{% endfor %}
 	{% if page.documentation %}
-	<a class="shortcut" href="{{ '/Docs/KeywordIndex.html' | relative_url }}">Keyword index →</a>
 	<a class="shortcut" href="{{ '/Specification/' | relative_url }}">Specification →</a></nav>
+	{% elsif page.design %}
+	<a class="shortcut" href="{{ '/Docs/' | relative_url }}">Documentation →</a></nav>
 	{% else %}
 	<a class="shortcut" href="{{ '/Docs/' | relative_url }}">Documentation →</a></nav>
 	{% endif %}
 	{% assign body = content %}
+	{% if page.design and docs.first.mockup %}
+		{% comment %}Deep links from the design pages still point to real compiler pages during previews.{% endcomment %}
+		{% assign prefix = '/Docs/' | relative_url | prepend: 'href="' %}
+		{% assign overview = prefix | append: '"' %}
+		{% assign body = body | replace: prefix, 'href="https://ez-lang.com/Docs/' | replace: 'href="https://ez-lang.com/Docs/"', overview %}
+	{% endif %}
 	{% if page.specification %}
 		{% comment %}The compiler repository keeps these pages in Ez.Design/Specification, beside Overview.md and Documentation.{% endcomment %}
 		{% assign body = body | replace: 'href="../Overview.md', 'href="./' | replace: 'href="../Documentation/', 'href="../Docs/' %}

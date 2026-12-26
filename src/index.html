@@ -14,7 +14,8 @@ home: true
 		<pre><code class="language-ez"># Ez has a first-class ECS.
 aspect Pilot { var me.name Text }
 aspect Beacon { var me.signal Text }
-entity Rover { # Can have aspects.
+
+entity Rover {
 	var me.pilot Pilot
 	var me.beacon Beacon
 	init(message Text) {
@@ -23,10 +24,10 @@ entity Rover { # Can have aspects.
 	}
 }
 
-init() { # Program entry.
+init main() {
 	ref apollo = Rover("Hello, Earth!")
 	all p Pilot { p.name += " Armstrong" }
-	all p Pilot, b Beacon {
+	all p Pilot, b Beacon { # Match sets too!
 		IO.print("This is `p.name`.")
 		IO.print(b.signal)
 	}
@@ -38,8 +39,8 @@ init() { # Program entry.
 	<div class="wrap">
 		<h2><code class="keywords"><span class="cmnt"># Why..</span> <span class="call">write</span>(<span class="var">a</span> <span class="type">Program</span>, <span class="key">in</span> <span class="var">ez</span> <span class="type">Language</span>) <span class="type">Now</span><span class="key">?</span></code></h2>
 		<div class="cards">
-			<section><h3>Obvious Ownership</h3><p>A window owns its buttons. A shortcut can point to a button without keeping the whole window alive.</p><a href="{{ '/Design.html#links' | relative_url }}">How weak links work →</a></section>
-			<section><h3>Predictable Cleanup</h3><p>Processing a stream of records? Give each pass its own cleanup boundary so temporary objects don’t accumulate.</p><a href="{{ '/Design.html#cleanup' | relative_url }}">Explore free scopes →</a></section>
+			<section><h3>Obvious Ownership</h3><p>A window owns its buttons. A shortcut can point to a button without keeping the whole window alive.</p><a href="{{ '/Design/Ownership.html' | relative_url }}">How ownership reads →</a></section>
+			<section><h3>Predictable Cleanup</h3><p>Processing a stream of records? Give each pass its own cleanup boundary so temporary objects don’t accumulate.</p><a href="{{ '/Design/Pooling.html' | relative_url }}">Explore free scopes →</a></section>
 			<section><h3>Data Together</h3><p>Ez emits C. Choose which values to store inline and which data to process together across many entities.</p><a href="{{ '/Docs/Types/' | relative_url }}">Compare types →</a></section>
 		</div>
 	</div>

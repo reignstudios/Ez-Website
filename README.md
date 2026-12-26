@@ -10,6 +10,13 @@ Ez Language Website
 - The lowest `nav_order` in each folder determines its position. Pages within a folder follow `nav_order`, and **Next** follows the sidebar across folders. Use distinct numbers and leave gaps for additions.
 - Use relative Markdown links like `[Tables](../Language/Mockup2.md)` between folders. Moving files changes their public URLs; update inbound links in the compiler and website together.
 
+### Design pages
+
+- `src/Design` holds the design pages: short, hand-written pages on what each idea of the language is for, with one example and links into the documentation. They live in this repository, unlike `Docs` and `Specification`.
+- They use the same reader as the documentation: give each page a `title` and a numeric `nav_order`, and the sidebar lists them in that order. `index.md` is the overview.
+- Link into the documentation with `{{ '/Docs/Ownership/Weak.html' | relative_url }}`, and between design pages with a relative Markdown link (`[Pooling](Pooling.md)`).
+- Compile an example before it goes on a page. The compiler's documentation pages are the place to copy from.
+
 ### Specification
 
 - `src/Specification` holds one local mockup. Each Pages build replaces it with [the compiler specification](https://github.com/reignstudios/Ez/tree/master/Ez.Design/Specification) from `master`, published at `/Specification/`.
