@@ -33,6 +33,11 @@
 			"name": "keyword.other.ez"
 		},
 		{
+			"comment": "Step Definitions.",
+			"match": "\\b(step)\\b\\s*(?=\\w)",
+			"name": "keyword.other.ez"
+		},
+		{
 			"comment": "Initilizer Definitions.",
 			"match": "\\b(fini|init)\\b\\s*([a-z]\\w*\\b)?",
 			"captures": {
