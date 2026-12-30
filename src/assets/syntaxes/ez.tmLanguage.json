@@ -102,7 +102,7 @@
 		},
 		{
 			"comment": "Action Keywords.",
-			"match": "\\b(all|by|else|for|if|is|lock|match)\\b",
+			"match": "\\b(all|else|for|if|is|lock|match)\\b",
 			"name": "keyword.control.ez"
 		},{
 			"comment": "Statement Keywords.",
@@ -120,6 +120,10 @@
 			"comment": "Owner Keywords.",
 			"match": "\\b(copy|free|swap|take)\\b(?=\\s+(\\b|\"|\\{))",
 			"name": "constant.regexp.ez"
+		},{
+			"comment": "Special Keywords.",
+			"match": "\\b(by)\\b\\s*(?=\\*|[0-9])",
+			"name": "keyword.control.ez"
 		},
 		{
 			"comment": "Function Calls.",
@@ -163,7 +167,7 @@
 			"name": "string.quoted.double.ez",
 			"patterns": [
 				{
-					"match": "\\\\\\w",
+					"match": "\\\\.",
 					"name": "constant.character.escape.ez"
 				},{
 					"begin": "`", "end": "`",
